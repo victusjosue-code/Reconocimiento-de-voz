@@ -1,0 +1,349 @@
+﻿
+{% extends 'base.html' %}
+
+{% block titulo %}Usuarios | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<section class="usuarios-page">
+
+    <div class="usuarios-decoracion"></div>
+
+    <!-- ENCABEZADO -->
+    <header class="usuarios-header">
+        <div class="usuarios-header-info">
+
+            <div class="usuarios-breadcrumb">
+                <a href="{% url 'panel_administracion' %}">Inicio</a>
+                <span>/</span>
+                <strong>Usuarios</strong>
+            </div>
+
+            <span class="usuarios-etiqueta">
+                <span class="usuarios-punto"></span>
+                ADMINISTRACIÓN DEL SISTEMA
+            </span>
+
+            <h1>Gestión de <span>usuarios</span></h1>
+
+            <p>Administra y supervisa las cuentas registradas en TriageVoz.</p>
+        </div>
+
+        <a href="{% url 'panel_administracion' %}" class="usuarios-btn-volver">
+            <span>←</span>
+            Volver al panel
+        </a>
+    </header>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="usuarios-stats">
+
+        <article class="usuario-stat stat-total">
+            <div class="usuario-stat-superior">
+                <div class="usuario-stat-icono">♙</div>
+                <span class="stat-indicador">GENERAL</span>
+            </div>
+
+            <div class="usuario-stat-datos">
+                <span>Total de usuarios</span>
+                <strong>{{ total_usuarios }}</strong>
+                <small>Cuentas registradas</small>
+            </div>
+
+            <div class="stat-decoracion"></div>
+        </article>
+
+        <article class="usuario-stat stat-admin">
+            <div class="usuario-stat-superior">
+                <div class="usuario-stat-icono">♜</div>
+                <span class="stat-indicador">GESTIÓN</span>
+            </div>
+
+            <div class="usuario-stat-datos">
+                <span>Administradores</span>
+                <strong>{{ administradores }}</strong>
+                <small>Personal administrativo</small>
+            </div>
+
+            <div class="stat-decoracion"></div>
+        </article>
+
+        <article class="usuario-stat stat-activo">
+            <div class="usuario-stat-superior">
+                <div class="usuario-stat-icono">✓</div>
+                <span class="stat-indicador">DISPONIBLES</span>
+            </div>
+
+            <div class="usuario-stat-datos">
+                <span>Usuarios activos</span>
+                <strong>{{ activos }}</strong>
+                <small>Cuentas habilitadas</small>
+            </div>
+
+            <div class="stat-decoracion"></div>
+        </article>
+
+        <article class="usuario-stat stat-inactivo">
+            <div class="usuario-stat-superior">
+                <div class="usuario-stat-icono">×</div>
+                <span class="stat-indicador">REVISIÓN</span>
+            </div>
+
+            <div class="usuario-stat-datos">
+                <span>Usuarios inactivos</span>
+                <strong>{{ inactivos }}</strong>
+                <small>Cuentas deshabilitadas</small>
+            </div>
+
+            <div class="stat-decoracion"></div>
+        </article>
+
+    </div>
+
+    <!-- LISTADO -->
+    <div class="usuarios-card">
+
+        <div class="usuarios-card-header">
+
+            <div class="usuarios-titulo-listado">
+                <div class="usuarios-listado-icono">▤</div>
+
+                <div>
+                    <h2>Directorio de usuarios</h2>
+                    <p>Consulta las cuentas y sus permisos dentro del sistema.</p>
+                </div>
+            </div>
+
+            <div class="usuarios-contador">
+                <span class="contador-punto"></span>
+                {{ total_usuarios }} registrados
+            </div>
+
+        </div>
+
+        <!-- BÚSQUEDA -->
+        <div class="usuarios-herramientas">
+
+            <div class="usuarios-buscador">
+                <span class="buscador-icono">⌕</span>
+                <input
+                    type="search"
+                    id="buscarUsuario"
+                    placeholder="Buscar por usuario, nombre, correo o rol..."
+                    autocomplete="off"
+                >
+                <span class="buscador-tecla">⌘ K</span>
+            </div>
+
+            <div class="usuarios-resultados">
+                <span id="usuariosVisibles">{{ total_usuarios }}</span>
+                <span>usuarios encontrados</span>
+            </div>
+
+        </div>
+
+        {% if usuarios %}
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-usuarios" id="tablaUsuarios">
+
+                <thead>
+                    <tr>
+                        <th>CUENTA</th>
+                        <th>NOMBRE</th>
+                        <th>CORREO ELECTRÓNICO</th>
+                        <th>ROL</th>
+                        <th>ESTADO</th>
+                        <th>FECHA DE REGISTRO</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for usuario in usuarios %}
+
+                    <tr class="fila-usuario">
+
+                        <td>
+                            <div class="usuario-info">
+
+                                <div class="usuario-avatar">
+                                    {{ usuario.username|first|upper }}
+                                </div>
+
+                                <div class="usuario-nombre">
+                                    <strong>{{ usuario.username }}</strong>
+
+                                    {% if usuario.last_login %}
+                                        <span class="usuario-acceso">
+                                            <span></span> Acceso registrado
+                                        </span>
+                                    {% else %}
+                                        <span class="usuario-sin-acceso">
+                                            Sin acceso registrado
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            {% if usuario.first_name %}
+                                <span class="usuario-dato">{{ usuario.first_name }}</span>
+                            {% else %}
+                                <span class="dato-vacio">Sin nombre</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if usuario.email %}
+                                <span class="usuario-correo">{{ usuario.email }}</span>
+                            {% else %}
+                                <span class="dato-vacio">Sin correo</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if usuario.is_superuser %}
+                                <span class="usuario-rol rol-super">
+                                    <span>✦</span> Superusuario
+                                </span>
+                            {% elif usuario.is_staff %}
+                                <span class="usuario-rol rol-admin">
+                                    <span>♜</span> Administrador
+                                </span>
+                            {% else %}
+                                <span class="usuario-rol rol-normal">
+                                    <span>♙</span> Usuario
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if usuario.is_active %}
+                                <span class="usuario-estado estado-activo">
+                                    <span></span> Activo
+                                </span>
+                            {% else %}
+                                <span class="usuario-estado estado-inactivo">
+                                    <span></span> Inactivo
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="usuario-fecha">
+                                <span>▦</span>
+                                {{ usuario.date_joined|date:"d/m/Y" }}
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr id="usuariosSinResultados" style="display:none;">
+                        <td colspan="6">
+                            <div class="usuarios-busqueda-vacia">
+                                <span>⌕</span>
+                                <strong>No se encontraron usuarios</strong>
+                                <p>Prueba con otro nombre, correo o rol.</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="usuarios-vacio">
+            <div class="usuarios-vacio-icono">♙</div>
+            <h3>Aún no hay usuarios registrados</h3>
+            <p>Cuando se creen cuentas, aparecerán aquí para su administración.</p>
+        </div>
+
+        {% endif %}
+
+        <div class="usuarios-pie">
+            <div>
+                <span class="usuarios-pie-punto"></span>
+                Información de las cuentas del sistema
+            </div>
+            <span>TRIAGEVOZ · ADMINISTRACIÓN</span>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador = document.getElementById("buscarUsuario");
+    const tabla = document.getElementById("tablaUsuarios");
+    const contador = document.getElementById("usuariosVisibles");
+    const mensajeVacio = document.getElementById("usuariosSinResultados");
+
+    if (!buscador || !tabla) return;
+
+    const filas = Array.from(
+        tabla.querySelectorAll("tbody tr.fila-usuario")
+    );
+
+    function filtrarUsuarios() {
+
+        const texto = buscador.value
+            .toLowerCase()
+            .trim();
+
+        let encontrados = 0;
+
+        filas.forEach(function (fila) {
+
+            const contenido = fila.textContent.toLowerCase();
+            const coincide = contenido.includes(texto);
+
+            fila.style.display = coincide ? "" : "none";
+
+            if (coincide) encontrados++;
+
+        });
+
+        contador.textContent = encontrados;
+
+        if (mensajeVacio) {
+            mensajeVacio.style.display =
+                encontrados === 0 ? "table-row" : "none";
+        }
+    }
+
+    buscador.addEventListener("input", filtrarUsuarios);
+
+    document.addEventListener("keydown", function (evento) {
+
+        if (
+            (evento.ctrlKey || evento.metaKey) &&
+            evento.key.toLowerCase() === "k"
+        ) {
+            evento.preventDefault();
+            buscador.focus();
+        }
+
+        if (evento.key === "Escape") {
+            buscador.value = "";
+            filtrarUsuarios();
+            buscador.blur();
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,408 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Clasificar paciente | TriageVoz{% endblock %}
+
+{% block estilos %}
+<style>
+
+.triage-form-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px;
+}
+
+.form-hero {
+    background: linear-gradient(135deg, #211b45, #5544a5);
+    color: white;
+    padding: 30px;
+    border-radius: 22px;
+    margin-bottom: 25px;
+}
+
+.form-hero h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.form-hero p {
+    margin: 0;
+    color: #e4e0ff;
+    line-height: 1.6;
+}
+
+.form-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+}
+
+.form-card,
+.transcripcion-card {
+    background: white;
+    border: 1px solid #e9e7f0;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(30, 25, 60, 0.05);
+    min-width: 0;
+}
+
+.form-card h2,
+.transcripcion-card h2 {
+    margin: 0 0 20px;
+    font-size: 19px;
+    color: #292541;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 9px;
+    color: #403c55;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo select,
+.campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #dedce8;
+    border-radius: 12px;
+    background: #fafafe;
+    color: #343047;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #6553bd;
+    box-shadow: 0 0 0 3px rgba(101, 83, 189, 0.12);
+}
+
+.campo textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.prioridad-ayuda {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.prioridad-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fafafe;
+    border: 1px solid #eeedf3;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #555168;
+}
+
+.prioridad-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.rojo { background: #e5484d; }
+.naranja { background: #f08c36; }
+.amarillo { background: #e5b82f; }
+.verde { background: #2fa66a; }
+
+.transcripcion-texto {
+    background: #f8f8fc;
+    border: 1px solid #eeedf4;
+    padding: 17px;
+    border-radius: 14px;
+    color: #555168;
+    font-size: 13px;
+    line-height: 1.8;
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.datos-paciente {
+    background: #f4f1ff;
+    border-radius: 13px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.datos-paciente span {
+    display: block;
+    color: #77718f;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.datos-paciente strong {
+    color: #493c91;
+    font-size: 15px;
+}
+
+.botones {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn-guardar,
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 19px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-guardar {
+    background: linear-gradient(135deg, #5947b3, #7967d2);
+    color: white;
+}
+
+.btn-volver {
+    background: #f0eff5;
+    color: #514d64;
+}
+
+.btn-guardar:hover {
+    box-shadow: 0 7px 18px rgba(89, 71, 179, 0.25);
+}
+
+@media(max-width: 850px) {
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .triage-form-page {
+        padding: 17px;
+    }
+
+    .form-hero {
+        padding: 23px;
+    }
+
+    .form-hero h1 {
+        font-size: 25px;
+    }
+
+    .form-card,
+    .transcripcion-card {
+        padding: 19px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+
+    .btn-guardar,
+    .btn-volver {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="triage-form-page">
+
+    <section class="form-hero">
+        <h1>Clasificación de Triage</h1>
+        <p>
+            Registra la prioridad de atención del paciente,
+            documentando el motivo y las observaciones correspondientes.
+        </p>
+    </section>
+
+
+    <div class="form-layout">
+
+        <section class="form-card">
+
+            <h2>Datos de clasificación</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="campo">
+
+                    <label for="nivel_prioridad">
+                        Nivel de prioridad *
+                    </label>
+
+                    <select
+                        name="nivel_prioridad"
+                        id="nivel_prioridad"
+                        required
+                    >
+                        {% for valor, etiqueta in clasificacion.NIVELES_PRIORIDAD %}
+                            <option
+                                value="{{ valor }}"
+                                {% if clasificacion.nivel_prioridad == valor %}selected{% endif %}
+                            >
+                                {{ etiqueta }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                </div>
+
+
+                <div class="prioridad-ayuda">
+
+                    <div class="prioridad-item">
+                        <span class="prioridad-color rojo"></span>
+                        <span><strong>Urgente:</strong> requiere valoración inmediata según protocolo.</span>
+                    </div>
+
+                    <div class="prioridad-item">
+                        <span class="prioridad-color naranja"></span>
+                        <span><strong>Alta:</strong> requiere atención prioritaria.</span>
+                    </div>
+
+                    <div class="prioridad-item">
+                        <span class="prioridad-color amarillo"></span>
+                        <span><strong>Media:</strong> requiere valoración según espera y protocolo.</span>
+                    </div>
+
+                    <div class="prioridad-item">
+                        <span class="prioridad-color verde"></span>
+                        <span><strong>Baja:</strong> puede esperar según valoración profesional.</span>
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="motivo">
+                        Motivo de clasificación *
+                    </label>
+
+                    <textarea
+                        name="motivo"
+                        id="motivo"
+                        placeholder="Describe el motivo de la prioridad asignada..."
+                        required
+                    >{{ clasificacion.motivo }}</textarea>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="observaciones">
+                        Observaciones adicionales
+                    </label>
+
+                    <textarea
+                        name="observaciones"
+                        id="observaciones"
+                        placeholder="Escribe observaciones adicionales..."
+                    >{{ clasificacion.observaciones }}</textarea>
+
+                </div>
+
+
+                <div class="botones">
+
+                    <button
+                        type="submit"
+                        class="btn-guardar"
+                    >
+                        Guardar clasificación
+                    </button>
+
+                    <a
+                        href="{% url 'lista_triage' %}"
+                        class="btn-volver"
+                    >
+                        Volver a Triage
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <section class="transcripcion-card">
+
+            <h2>Información del paciente</h2>
+
+            <div class="datos-paciente">
+
+                <span>Paciente</span>
+
+                <strong>
+                    {% if transcripcion.audio.paciente %}
+                        {{ transcripcion.audio.paciente }}
+                    {% else %}
+                        Paciente sin asignar
+                    {% endif %}
+                </strong>
+
+            </div>
+
+            <div class="datos-paciente">
+
+                <span>Transcripción</span>
+
+                <strong>
+                    #{{ transcripcion.id }}
+                </strong>
+
+            </div>
+
+            <div class="datos-paciente">
+
+                <span>Archivo de audio</span>
+
+                <strong>
+                    {{ transcripcion.audio.nombre }}
+                </strong>
+
+            </div>
+
+            <h2>Texto de la transcripción</h2>
+
+            <div class="transcripcion-texto">
+                {{ transcripcion.texto }}
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

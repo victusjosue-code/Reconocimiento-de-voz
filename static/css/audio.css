@@ -1,0 +1,1263 @@
+
+/* =========================================================
+   TRIAGEVOZ - CENTRO DE GRABACIÓN DE AUDIO
+   Diseño moderno, animado y adaptable
+========================================================= */
+
+.audio-page {
+    width: 100%;
+    max-width: 1550px;
+    margin: 0 auto;
+    padding: 12px 0 45px;
+    color: #17233d;
+    animation: audioEntrada .65s ease both;
+}
+
+@keyframes audioEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ENCABEZADO */
+
+.audio-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.audio-etiqueta,
+.audio-subtitulo {
+    display: inline-block;
+    color: #6475d9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.audio-encabezado h1 {
+    margin: 8px 0;
+    color: #17233d;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.audio-encabezado p {
+    margin: 0;
+    color: #8290a7;
+    font-size: 14px;
+}
+
+.audio-conexion {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    background: #edfbf5;
+    border: 1px solid #d4f4e4;
+    border-radius: 30px;
+    color: #18865b;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.conexion-punto {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #20c783;
+    box-shadow: 0 0 0 5px #d6f7e8;
+    animation: pulsoConexion 1.8s infinite;
+}
+
+@keyframes pulsoConexion {
+    50% {
+        box-shadow: 0 0 0 9px rgba(32, 199, 131, .08);
+    }
+}
+
+/* TARJETAS DE RESUMEN */
+
+.audio-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.audio-resumen-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 95px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #edf0f7;
+    border-radius: 17px;
+    box-shadow: 0 5px 22px rgba(35, 52, 90, .045);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.audio-resumen-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(35, 52, 90, .09);
+}
+
+.resumen-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-size: 23px;
+}
+
+.resumen-icono.azul {
+    background: #edf2ff;
+    color: #536de0;
+}
+
+.resumen-icono.verde {
+    background: #e9faf2;
+    color: #20a879;
+}
+
+.resumen-icono.violeta {
+    background: #f4edff;
+    color: #9864dc;
+}
+
+.audio-resumen-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #8290a7;
+    font-size: 12px;
+}
+
+.audio-resumen-card strong {
+    display: block;
+    color: #1e2b47;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.audio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(260px, .85fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.audio-panel-principal,
+.audio-panel-lateral,
+.audio-historial {
+    background: #fff;
+    border: 1px solid #edf0f7;
+    border-radius: 20px;
+    box-shadow: 0 7px 28px rgba(35, 52, 90, .045);
+}
+
+.audio-panel-principal {
+    padding: 27px;
+    min-width: 0;
+}
+
+.audio-panel-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f2f8;
+}
+
+.audio-panel-titulo h2,
+.audio-historial h2 {
+    margin: 7px 0 0;
+    color: #1c2944;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.audio-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: #f0f3fa;
+    color: #71809a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.audio-estado span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #9aa6ba;
+}
+
+.audio-estado:has(span) {
+    transition: all .3s ease;
+}
+
+/* SELECCIÓN DE PACIENTE */
+
+.audio-paciente {
+    margin-top: 23px;
+}
+
+.audio-paciente label,
+.audio-guardar label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34415d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.audio-paciente select,
+.audio-guardar input {
+    width: 100%;
+    min-height: 47px;
+    padding: 0 14px;
+    outline: none;
+    border: 1px solid #e2e7f1;
+    border-radius: 11px;
+    background: #fafbfe;
+    color: #293650;
+    font-size: 13px;
+    transition: border .25s ease, box-shadow .25s ease;
+}
+
+.audio-paciente select:focus,
+.audio-guardar input:focus {
+    border-color: #6879e7;
+    box-shadow: 0 0 0 4px rgba(104, 121, 231, .11);
+}
+
+.audio-paciente small {
+    display: block;
+    margin-top: 8px;
+    color: #98a2b4;
+    font-size: 11px;
+}
+
+/* ZONA DE GRABACIÓN */
+
+.audio-grabadora {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px 20px;
+    text-align: center;
+}
+
+.audio-circulo {
+    display: grid;
+    place-items: center;
+    width: 145px;
+    height: 145px;
+    margin-bottom: 19px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #eef1ff 35%, #f6f7ff 65%, #fff 100%);
+    border: 1px solid #e6eaff;
+    transition: all .35s ease;
+}
+
+.audio-circulo-interior {
+    display: grid;
+    place-items: center;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #7181f0, #5364d4);
+    color: white;
+    font-size: 43px;
+    box-shadow: 0 12px 30px rgba(91, 108, 222, .28);
+    transition: all .3s ease;
+}
+
+.audio-circulo.grabando {
+    background: #fff0f1;
+    border-color: #ffd9de;
+    animation: circuloPulso 1.5s infinite;
+}
+
+.audio-circulo.grabando .audio-circulo-interior {
+    background: linear-gradient(145deg, #fa6578, #e63e59);
+    box-shadow: 0 12px 30px rgba(230, 62, 89, .28);
+}
+
+@keyframes circuloPulso {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(240, 80, 105, .13);
+    }
+    50% {
+        box-shadow: 0 0 0 17px rgba(240, 80, 105, .07);
+    }
+}
+
+.audio-tiempo {
+    color: #202d4a;
+    font-size: 42px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 3px;
+}
+
+.audio-grabadora > p {
+    margin: 8px 0 20px;
+    color: #8490a6;
+    font-size: 12px;
+}
+
+/* ONDAS ANIMADAS */
+
+.audio-ondas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 37px;
+}
+
+.audio-ondas span {
+    display: block;
+    width: 4px;
+    height: 6px;
+    border-radius: 10px;
+    background: #aeb8f4;
+    transition: height .2s ease;
+}
+
+.audio-ondas.ondas-activas span {
+    animation: ondaAudio .75s ease-in-out infinite alternate;
+}
+
+.audio-ondas.ondas-activas span:nth-child(3n) {
+    animation-delay: .2s;
+}
+
+.audio-ondas.ondas-activas span:nth-child(3n + 1) {
+    animation-delay: .4s;
+}
+
+.audio-ondas.ondas-activas span:nth-child(4n) {
+    animation-delay: .1s;
+}
+
+@keyframes ondaAudio {
+    from {
+        height: 6px;
+    }
+    to {
+        height: 32px;
+    }
+}
+
+/* BOTONES */
+
+.audio-controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0 22px;
+}
+
+.btn-audio,
+.btn-guardar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+
+.btn-audio:hover:not(:disabled),
+.btn-guardar:hover:not(:disabled) {
+    transform: translateY(-3px);
+}
+
+.btn-audio:disabled,
+.btn-guardar:disabled {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.btn-iniciar {
+    background: linear-gradient(135deg, #6578eb, #5263d0);
+    color: white;
+    box-shadow: 0 6px 15px rgba(82, 99, 208, .2);
+}
+
+.btn-iniciar:hover:not(:disabled) {
+    box-shadow: 0 9px 20px rgba(82, 99, 208, .3);
+}
+
+.btn-pausar {
+    background: #fff6e8;
+    color: #cb8a27;
+    border: 1px solid #ffebc9;
+}
+
+.btn-detener {
+    background: #fff0f1;
+    color: #e24c61;
+    border: 1px solid #ffdce1;
+}
+
+/* REPRODUCTOR */
+
+.audio-reproductor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 17px;
+    margin-top: 15px;
+    border: 1px solid #e9edfb;
+    border-radius: 13px;
+    background: #f8f9ff;
+}
+
+.reproductor-info strong,
+.reproductor-info span {
+    display: block;
+}
+
+.reproductor-info strong {
+    color: #34415d;
+    font-size: 12px;
+}
+
+.reproductor-info span {
+    margin-top: 5px;
+    color: #8c98ac;
+    font-size: 10px;
+}
+
+.audio-reproductor audio {
+    width: 100%;
+    max-width: 310px;
+    height: 38px;
+}
+
+/* GUARDAR AUDIO */
+
+.audio-guardar {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    padding-top: 17px;
+}
+
+.audio-guardar > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.btn-guardar {
+    min-height: 47px;
+    background: linear-gradient(135deg, #20b989, #159a75);
+    color: #fff;
+    white-space: nowrap;
+    box-shadow: 0 6px 15px rgba(32, 185, 137, .18);
+}
+
+.btn-guardar:hover:not(:disabled) {
+    box-shadow: 0 9px 20px rgba(32, 185, 137, .3);
+}
+
+/* MENSAJES DEL SISTEMA */
+
+.audio-alerta {
+    margin-top: 17px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.audio-alerta.exito {
+    background: #eafaf3;
+    border: 1px solid #c9f0dd;
+    color: #17845b;
+}
+
+.audio-alerta.error {
+    background: #fff0f1;
+    border: 1px solid #ffd8de;
+    color: #d74459;
+}
+
+.audio-alerta.info {
+    background: #eef3ff;
+    border: 1px solid #dce5ff;
+    color: #5369c5;
+}
+
+/* PANEL LATERAL */
+
+.audio-panel-lateral {
+    padding: 24px;
+    overflow: hidden;
+}
+
+.lateral-ilustracion {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 165px;
+    margin: -5px 0 18px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6577e9, #8d6be0);
+}
+
+.ilustracion-circulo {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 50%;
+}
+
+.circulo-uno {
+    width: 180px;
+    height: 180px;
+}
+
+.circulo-dos {
+    width: 125px;
+    height: 125px;
+}
+
+.ilustracion-microfono {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 24px;
+    background: rgba(255,255,255,.17);
+    border: 1px solid rgba(255,255,255,.35);
+    color: white;
+    font-size: 38px;
+    backdrop-filter: blur(8px);
+    animation: microfonoFlota 3s ease-in-out infinite;
+}
+
+@keyframes microfonoFlota {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.ilustracion-particula {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.8);
+    animation: particulaFlota 3s infinite ease-in-out;
+}
+
+.particula-uno {
+    top: 28px;
+    left: 25%;
+}
+
+.particula-dos {
+    right: 23%;
+    bottom: 30px;
+    animation-delay: .8s;
+}
+
+@keyframes particulaFlota {
+    50% {
+        transform: translateY(-12px);
+        opacity: .4;
+    }
+}
+
+.audio-panel-lateral h3 {
+    margin: 8px 0 22px;
+    color: #1d2a45;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.audio-consejo {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f2f8;
+}
+
+.audio-consejo > span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+    background: #eff2ff;
+    color: #6475df;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.audio-consejo strong {
+    color: #34415d;
+    font-size: 12px;
+}
+
+.audio-consejo p {
+    margin: 5px 0 0;
+    color: #8b97aa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.audio-privacidad {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 12px;
+    background: #f1f7ff;
+}
+
+.audio-privacidad > span {
+    font-size: 18px;
+}
+
+.audio-privacidad p {
+    margin: 0;
+    color: #71809a;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* HISTORIAL */
+
+.audio-historial {
+    margin-top: 23px;
+    padding: 25px;
+}
+
+.historial-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.historial-encabezado a {
+    color: #6374df;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.historial-encabezado a:hover {
+    color: #394dbd;
+}
+
+.audio-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.audio-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.audio-tabla thead {
+    background: #f7f8fc;
+}
+
+.audio-tabla th {
+    padding: 14px;
+    color: #8591a7;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+}
+
+.audio-tabla td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #f0f2f7;
+    color: #71809a;
+    font-size: 12px;
+}
+
+.audio-tabla tbody tr {
+    transition: background .2s ease;
+}
+
+.audio-tabla tbody tr:hover {
+    background: #f8f9ff;
+}
+
+.audio-tabla td strong {
+    color: #34415d;
+}
+
+.audio-tabla td a {
+    color: #6174df;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.audio-tabla td a:hover {
+    text-decoration: underline;
+}
+
+/* ESTADO VACÍO */
+
+.audio-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.audio-vacio > div {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 12px;
+    border-radius: 17px;
+    background: #f0f2ff;
+    color: #7582df;
+    font-size: 25px;
+}
+
+.audio-vacio strong {
+    color: #34415d;
+    font-size: 14px;
+}
+
+.audio-vacio p {
+    margin: 7px 0 0;
+    color: #98a3b5;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .audio-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .audio-panel-lateral {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        column-gap: 22px;
+        align-items: center;
+    }
+
+    .lateral-ilustracion {
+        grid-row: span 5;
+        height: 180px;
+        margin: 0;
+    }
+
+    .audio-panel-lateral > .audio-subtitulo,
+    .audio-panel-lateral h3,
+    .audio-consejo,
+    .audio-privacidad {
+        grid-column: 2;
+    }
+
+    .audio-panel-lateral h3 {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 700px) {
+    .audio-page {
+        padding-top: 5px;
+    }
+
+    .audio-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audio-resumen {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .audio-resumen-card {
+        min-height: 78px;
+        padding: 14px;
+    }
+
+    .audio-panel-principal,
+    .audio-panel-lateral,
+    .audio-historial {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .audio-panel-titulo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audio-circulo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .audio-circulo-interior {
+        width: 90px;
+        height: 90px;
+        font-size: 35px;
+    }
+
+    .audio-tiempo {
+        font-size: 35px;
+    }
+
+    .audio-controles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-iniciar {
+        grid-column: 1 / -1;
+    }
+
+    .btn-audio {
+        width: 100%;
+    }
+
+    .audio-guardar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .btn-guardar {
+        width: 100%;
+    }
+
+    .audio-panel-lateral {
+        display: block;
+    }
+
+    .lateral-ilustracion {
+        height: 150px;
+        margin-bottom: 20px;
+    }
+
+    .historial-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audio-reproductor {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .audio-reproductor audio {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .audio-encabezado h1 {
+        font-size: 25px;
+    }
+
+    .audio-panel-titulo h2,
+    .audio-historial h2 {
+        font-size: 18px;
+    }
+
+    .audio-tiempo {
+        font-size: 31px;
+    }
+
+    .audio-controles {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-iniciar {
+        grid-column: auto;
+    }
+}
+
+/* RESPETO A USUARIOS QUE REDUCEN ANIMACIONES */
+
+@media (prefers-reduced-motion: reduce) {
+    .audio-page *,
+    .audio-page *::before,
+    .audio-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   MEJORAS DE ESPACIADO Y LEGIBILIDAD - TRIAGEVOZ
+========================================================= */
+
+/* Control general de dimensiones */
+.audio-page,
+.audio-page * {
+    box-sizing: border-box;
+}
+
+/* Más espacio respecto al menú lateral */
+.audio-page {
+    padding: 24px 30px 50px;
+}
+
+/* Encabezado */
+.audio-encabezado {
+    padding: 8px 4px;
+    margin-bottom: 32px;
+}
+
+.audio-encabezado h1 {
+    line-height: 1.3;
+    margin: 12px 0;
+}
+
+.audio-encabezado p {
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* Tarjetas de resumen */
+.audio-resumen {
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.audio-resumen-card {
+    padding: 25px;
+    gap: 18px;
+    min-height: 105px;
+}
+
+.audio-resumen-card span {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.audio-resumen-card strong {
+    line-height: 1.35;
+}
+
+/* Separación entre paneles */
+.audio-layout {
+    gap: 24px;
+}
+
+/* Panel principal */
+.audio-panel-principal {
+    padding: 34px;
+}
+
+.audio-panel-titulo {
+    padding: 5px 2px 24px;
+    margin-bottom: 5px;
+}
+
+.audio-panel-titulo h2,
+.audio-historial h2 {
+    line-height: 1.45;
+    margin-top: 10px;
+}
+
+/* Selección de paciente */
+.audio-paciente {
+    margin-top: 28px;
+    padding: 0 3px;
+}
+
+.audio-paciente label,
+.audio-guardar label {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.audio-paciente select,
+.audio-guardar input {
+    min-height: 52px;
+    padding: 0 17px;
+    font-size: 14px;
+}
+
+.audio-paciente small {
+    margin-top: 11px;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+/* Área de grabación */
+.audio-grabadora {
+    padding: 42px 20px 28px;
+}
+
+.audio-grabadora > p {
+    max-width: 440px;
+    line-height: 1.8;
+    margin: 12px 0 23px;
+}
+
+/* Controles */
+.audio-controles {
+    gap: 13px;
+    margin: 12px 0 28px;
+}
+
+.btn-audio,
+.btn-guardar {
+    min-height: 48px;
+    padding: 0 21px;
+    font-size: 13px;
+}
+
+/* Reproductor y guardado */
+.audio-reproductor {
+    padding: 21px;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.reproductor-info strong {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reproductor-info span {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.audio-guardar {
+    gap: 16px;
+    padding-top: 23px;
+}
+
+/* Panel lateral */
+.audio-panel-lateral {
+    padding: 30px;
+}
+
+.lateral-ilustracion {
+    margin: 0 0 27px;
+    height: 175px;
+}
+
+.audio-panel-lateral > .audio-subtitulo {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.audio-panel-lateral h3 {
+    margin: 12px 0 25px;
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.audio-consejo {
+    gap: 15px;
+    padding: 19px 2px;
+}
+
+.audio-consejo > div {
+    min-width: 0;
+    padding: 2px 0;
+}
+
+.audio-consejo strong {
+    display: block;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.audio-consejo p {
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.audio-privacidad {
+    gap: 13px;
+    margin-top: 24px;
+    padding: 17px;
+}
+
+.audio-privacidad p {
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* Historial de grabaciones */
+.audio-historial {
+    margin-top: 28px;
+    padding: 32px;
+}
+
+.historial-encabezado {
+    margin-bottom: 25px;
+    padding: 2px;
+}
+
+.audio-tabla th {
+    padding: 18px 17px;
+    line-height: 1.5;
+}
+
+.audio-tabla td {
+    padding: 19px 17px;
+    line-height: 1.7;
+}
+
+.audio-vacio {
+    padding: 55px 20px;
+}
+
+.audio-vacio strong {
+    line-height: 1.6;
+}
+
+.audio-vacio p {
+    line-height: 1.8;
+}
+
+/* Mensajes */
+.audio-alerta {
+    padding: 16px 19px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Adaptación para pantallas medianas */
+@media (max-width: 1050px) {
+    .audio-page {
+        padding: 22px 24px 40px;
+    }
+
+    .audio-panel-principal {
+        padding: 30px;
+    }
+
+    .audio-panel-lateral {
+        padding: 25px;
+    }
+}
+
+/* Adaptación para móviles */
+@media (max-width: 700px) {
+    .audio-page {
+        padding: 16px 15px 35px;
+    }
+
+    .audio-encabezado {
+        padding: 5px 2px;
+        margin-bottom: 24px;
+    }
+
+    .audio-encabezado h1 {
+        line-height: 1.35;
+    }
+
+    .audio-panel-principal,
+    .audio-panel-lateral,
+    .audio-historial {
+        padding: 22px;
+    }
+
+    .audio-panel-titulo {
+        padding-bottom: 20px;
+    }
+
+    .audio-paciente {
+        margin-top: 23px;
+    }
+
+    .audio-grabadora {
+        padding: 32px 8px 22px;
+    }
+
+    .audio-panel-lateral h3 {
+        line-height: 1.5;
+    }
+
+    .audio-consejo {
+        padding: 16px 0;
+    }
+
+    .audio-historial {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .audio-page {
+        padding: 13px 11px 30px;
+    }
+
+    .audio-panel-principal,
+    .audio-panel-lateral,
+    .audio-historial {
+        padding: 17px;
+    }
+
+    .audio-resumen-card {
+        padding: 17px;
+    }
+
+    .audio-encabezado p {
+        line-height: 1.7;
+    }
+}

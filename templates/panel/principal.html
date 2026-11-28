@@ -1,0 +1,154 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Panel principal | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<section class="dashboard">
+
+    <!-- BIENVENIDA -->
+    <div class="dashboard-bienvenida">
+        <div>
+            <span class="etiqueta-dashboard">PANEL PRINCIPAL</span>
+
+            <h1>
+                ¡Bienvenido,
+                {{ request.user.first_name|default:request.user.username }}!
+            </h1>
+
+            <p>
+                Administra la información y las herramientas de TriageVoz
+                desde un solo lugar.
+            </p>
+        </div>
+
+        <div class="dashboard-fecha">
+            <span class="fecha-icono">✦</span>
+            <div>
+                <strong>Tu espacio de trabajo</strong>
+                <span>Todo organizado en un solo lugar</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRESENTACIÓN -->
+    <div class="dashboard-banner">
+
+        <div class="banner-contenido">
+            <span class="banner-etiqueta">TRIAGEVOZ</span>
+
+            <h2>Reconocimiento de voz para triage</h2>
+
+            <p>
+                Una plataforma académica orientada a facilitar el registro
+                de información de pacientes mediante herramientas de
+                reconocimiento de voz y procesamiento de lenguaje.
+            </p>
+
+            <a href="{% url 'lista_pacientes' %}" class="banner-boton">
+                Administrar pacientes →
+            </a>
+        </div>
+
+        <div class="banner-decoracion">
+            <div class="banner-circulo">
+                <span>♥</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TÍTULO DE SECCIÓN -->
+    <div class="seccion-titulo">
+        <div>
+            <h2>Herramientas del sistema</h2>
+            <p>Selecciona el módulo al que deseas acceder.</p>
+        </div>
+    </div>
+
+    <!-- TARJETAS -->
+    <div class="dashboard-modulos">
+
+        <article class="modulo-card">
+            <div class="modulo-icono modulo-azul">♙</div>
+
+            <span class="modulo-categoria">GESTIÓN</span>
+
+            <h3>Pacientes</h3>
+
+            <p>
+                Registra nuevos pacientes y consulta la información
+                almacenada en el sistema.
+            </p>
+
+            <a href="{% url 'lista_pacientes' %}" class="modulo-enlace">
+                Acceder al módulo →
+            </a>
+        </article>
+
+        <article class="modulo-card">
+            <div class="modulo-icono modulo-verde">◖</div>
+
+            <span class="modulo-categoria">INTELIGENCIA ARTIFICIAL</span>
+
+            <h3>Reconocimiento de voz</h3>
+
+            <p>
+                Herramientas para capturar audio y generar
+                transcripciones de voz.
+            </p>
+
+            <span class="modulo-proximamente">
+                Próximamente
+            </span>
+        </article>
+
+        <article class="modulo-card">
+            <div class="modulo-icono modulo-morado">▤</div>
+
+            <span class="modulo-categoria">CONSULTAS</span>
+
+            <h3>Historial</h3>
+
+            <p>
+                Consulta las transcripciones y los registros
+                generados durante el uso del sistema.
+            </p>
+
+            <span class="modulo-proximamente">
+                Próximamente
+            </span>
+        </article>
+
+        <article class="modulo-card">
+            <div class="modulo-icono modulo-naranja">▥</div>
+
+            <span class="modulo-categoria">INFORMACIÓN</span>
+
+            <h3>Reportes</h3>
+
+            <p>
+                Organiza y consulta información resumida
+                de los registros del sistema.
+            </p>
+
+            <span class="modulo-proximamente">
+                Próximamente
+            </span>
+        </article>
+
+    </div>
+
+    <!-- NOTA INFORMATIVA -->
+    <div class="dashboard-nota">
+        <span>i</span>
+        <p>
+            TriageVoz es un proyecto académico de demostración.
+            No sustituye la valoración de profesionales de la salud.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

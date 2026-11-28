@@ -1,0 +1,227 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Registrar paciente | TriageVoz{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/formularios.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<section class="formulario-pagina">
+
+    <div class="formulario-fondo-decorativo"></div>
+
+    <div class="formulario-encabezado">
+        <div class="encabezado-contenido">
+            <div class="formulario-migas">
+                <a href="{% url 'panel_administracion' %}">Inicio</a>
+                <span>/</span>
+                <a href="{% url 'lista_pacientes' %}">Pacientes</a>
+                <span>/</span>
+                <strong>Nuevo registro</strong>
+            </div>
+
+            <span class="etiqueta-seccion">
+                <span class="punto-etiqueta"></span>
+                GESTIÓN DE PACIENTES
+            </span>
+
+            <h2>Registrar nuevo <span>paciente</span></h2>
+            <p>Ingresa los datos del paciente para crear su expediente en TriageVoz.</p>
+        </div>
+
+        <a href="{% url 'lista_pacientes' %}" class="boton-volver">
+            <span>←</span> Volver a pacientes
+        </a>
+    </div>
+
+    <div class="formulario-layout">
+
+        <div class="formulario-tarjeta">
+
+            <div class="formulario-titulo">
+                <div class="formulario-icono">
+                    <span>+</span>
+                </div>
+
+                <div>
+                    <span class="formulario-subtitulo">NUEVO EXPEDIENTE</span>
+                    <h3>Información del paciente</h3>
+                    <p>Completa los datos solicitados a continuación.</p>
+                </div>
+            </div>
+
+            <div class="formulario-progreso">
+                <div class="progreso-linea">
+                    <span></span>
+                </div>
+                <div class="progreso-texto">
+                    <span>Información general</span>
+                    <span>Campos obligatorios *</span>
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="mensaje">
+                        <span>✓</span>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="formulario-paciente">
+                {% csrf_token %}
+
+                <div class="formulario-grid">
+
+                    <div class="campo-moderno campo-completo">
+                        <label for="nombre_completo">
+                            <span class="campo-numero">01</span>
+                            Nombre completo <span class="obligatorio">*</span>
+                        </label>
+
+                        <div class="campo-contenedor">
+                            <span class="campo-icono">♙</span>
+                            <input
+                                type="text"
+                                id="nombre_completo"
+                                name="nombre_completo"
+                                placeholder="Ej. Juan Pérez López"
+                                maxlength="150"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+                        <small>Escribe el nombre y los apellidos del paciente.</small>
+                    </div>
+
+                    <div class="campo-moderno">
+                        <label for="edad">
+                            <span class="campo-numero">02</span>
+                            Edad <span class="obligatorio">*</span>
+                        </label>
+
+                        <div class="campo-contenedor">
+                            <span class="campo-icono">◷</span>
+                            <input
+                                type="number"
+                                id="edad"
+                                name="edad"
+                                min="0"
+                                max="120"
+                                placeholder="Ej. 25"
+                                required
+                            >
+                        </div>
+                        <small>Edad en años cumplidos.</small>
+                    </div>
+
+                    <div class="campo-moderno">
+                        <label for="sexo">
+                            <span class="campo-numero">03</span>
+                            Sexo <span class="obligatorio">*</span>
+                        </label>
+
+                        <div class="campo-contenedor">
+                            <span class="campo-icono">⚥</span>
+                            <select id="sexo" name="sexo" required>
+                                <option value="">Seleccionar opción</option>
+                                <option value="Masculino">Masculino</option>
+                                <option value="Femenino">Femenino</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <small>Selecciona una opción.</small>
+                    </div>
+
+                    <div class="campo-moderno campo-completo">
+                        <label for="motivo_consulta">
+                            <span class="campo-numero">04</span>
+                            Motivo de consulta <span class="obligatorio">*</span>
+                        </label>
+
+                        <div class="campo-contenedor campo-textarea">
+                            <textarea
+                                id="motivo_consulta"
+                                name="motivo_consulta"
+                                rows="5"
+                                placeholder="Describe el motivo de consulta expresado por el paciente..."
+                                required
+                            ></textarea>
+                        </div>
+                        <small>Registra los síntomas o la razón principal de la consulta.</small>
+                    </div>
+
+                </div>
+
+                <div class="formulario-nota">
+                    <div class="nota-icono">i</div>
+                    <div>
+                        <strong>Protección de la información</strong>
+                        <p>Los datos registrados se almacenarán en el sistema y estarán asociados a tu cuenta.</p>
+                    </div>
+                </div>
+
+                <div class="formulario-acciones">
+                    <a href="{% url 'lista_pacientes' %}" class="boton-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="boton-guardar">
+                        <span>Guardar paciente</span>
+                        <span class="guardar-flecha">→</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <aside class="formulario-panel-lateral">
+
+            <div class="lateral-ilustracion">
+                <div class="ilustracion-circulo circulo-uno"></div>
+                <div class="ilustracion-circulo circulo-dos"></div>
+                <div class="ilustracion-cruz">+</div>
+                <div class="ilustracion-tarjeta">
+                    <div class="ilustracion-persona">♙</div>
+                    <div class="ilustracion-linea linea-larga"></div>
+                    <div class="ilustracion-linea linea-corta"></div>
+                    <div class="ilustracion-check">✓</div>
+                </div>
+            </div>
+
+            <span class="lateral-etiqueta">TRIAGEVOZ</span>
+            <h3>Una atención comienza con escuchar.</h3>
+            <p>Registra correctamente la información para facilitar el seguimiento y la atención de cada paciente.</p>
+
+            <div class="lateral-beneficio">
+                <span>✓</span>
+                Registro organizado
+            </div>
+
+            <div class="lateral-beneficio">
+                <span>✓</span>
+                Información centralizada
+            </div>
+
+            <div class="lateral-beneficio">
+                <span>✓</span>
+                Seguimiento de pacientes
+            </div>
+
+            <div class="lateral-pie">
+                <span class="lateral-punto"></span>
+                Sistema de gestión de pacientes
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

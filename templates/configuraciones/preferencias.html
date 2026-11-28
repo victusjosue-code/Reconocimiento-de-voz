@@ -1,0 +1,297 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Preferencias del sistema | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<style>
+    .preferencias-page {
+        max-width: 1100px;
+        margin: auto;
+        padding: 25px 15px 50px;
+    }
+
+    .preferencias-header {
+        background: linear-gradient(135deg, #4338ca, #7c3aed);
+        color: white;
+        padding: 35px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 30px rgba(67, 56, 202, .18);
+    }
+
+    .preferencias-header h1 {
+        margin: 0 0 10px;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .preferencias-header p {
+        margin: 0;
+        opacity: .9;
+    }
+
+    .preferencias-card {
+        background: var(--card-bg, #ffffff);
+        border: 1px solid var(--border-color, #e5e7eb);
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+        color: var(--text-color, #1f2937);
+    }
+
+    .preferencias-card h2 {
+        font-size: 20px;
+        margin: 0 0 8px;
+    }
+
+    .preferencias-descripcion {
+        color: var(--muted-color, #6b7280);
+        margin-bottom: 25px;
+    }
+
+    .tema-opciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .tema-opcion {
+        position: relative;
+    }
+
+    .tema-opcion input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .tema-opcion label {
+        display: block;
+        padding: 18px;
+        border: 2px solid var(--border-color, #e5e7eb);
+        border-radius: 15px;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .tema-opcion label:hover {
+        transform: translateY(-3px);
+        border-color: #818cf8;
+    }
+
+    .tema-opcion input:checked + label {
+        border-color: #6366f1;
+        background: rgba(99, 102, 241, .07);
+    }
+
+    .tema-opcion input:focus-visible + label {
+        outline: 3px solid #818cf8;
+        outline-offset: 3px;
+    }
+
+    .tema-vista {
+        height: 125px;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .tema-claro {
+        background: #f3f4f6;
+    }
+
+    .tema-claro .tema-barra {
+        background: white;
+    }
+
+    .tema-claro .tema-linea {
+        background: #d1d5db;
+    }
+
+    .tema-oscuro {
+        background: #111827;
+    }
+
+    .tema-oscuro .tema-barra {
+        background: #374151;
+    }
+
+    .tema-oscuro .tema-linea {
+        background: #6b7280;
+    }
+
+    .tema-barra {
+        height: 25px;
+        border-radius: 5px;
+    }
+
+    .tema-linea {
+        height: 9px;
+        width: 75%;
+        border-radius: 5px;
+    }
+
+    .tema-opcion strong {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .tema-opcion small {
+        color: var(--muted-color, #6b7280);
+    }
+
+    .preferencias-acciones {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 28px;
+        gap: 12px;
+    }
+
+    .btn-guardar {
+        border: none;
+        padding: 13px 25px;
+        border-radius: 10px;
+        color: white;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .btn-guardar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(79, 70, 229, .25);
+    }
+
+    .btn-volver {
+        padding: 13px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--text-color, #374151);
+        border: 1px solid var(--border-color, #d1d5db);
+    }
+
+    @media (max-width: 650px) {
+        .tema-opciones {
+            grid-template-columns: 1fr;
+        }
+
+        .preferencias-header {
+            padding: 25px;
+        }
+
+        .preferencias-header h1 {
+            font-size: 23px;
+        }
+
+        .preferencias-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="preferencias-page">
+
+    <div class="preferencias-header">
+        <h1>⚙️ Preferencias del sistema</h1>
+        <p>Personaliza la apariencia de tu entorno de trabajo en TriageVoz.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div style="padding:14px; margin-bottom:15px; border-radius:10px; background:#ecfdf5; color:#065f46;">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="preferencias-card">
+
+            <h2>🎨 Apariencia del sistema</h2>
+
+            <p class="preferencias-descripcion">
+                Selecciona el tema visual que deseas utilizar.
+            </p>
+
+            <div class="tema-opciones">
+
+                <div class="tema-opcion">
+                    <input
+                        type="radio"
+                        name="tema"
+                        id="tema_claro"
+                        value="claro"
+                        {% if preferencias.tema == 'claro' %}checked{% endif %}
+                    >
+
+                    <label for="tema_claro">
+
+                        <div class="tema-vista tema-claro">
+                            <div class="tema-barra"></div>
+                            <div class="tema-linea"></div>
+                            <div class="tema-linea"></div>
+                            <div class="tema-linea"></div>
+                        </div>
+
+                        <strong>☀️ Tema claro</strong>
+                        <small>Una apariencia luminosa y tradicional.</small>
+
+                    </label>
+                </div>
+
+                <div class="tema-opcion">
+                    <input
+                        type="radio"
+                        name="tema"
+                        id="tema_oscuro"
+                        value="oscuro"
+                        {% if preferencias.tema == 'oscuro' %}checked{% endif %}
+                    >
+
+                    <label for="tema_oscuro">
+
+                        <div class="tema-vista tema-oscuro">
+                            <div class="tema-barra"></div>
+                            <div class="tema-linea"></div>
+                            <div class="tema-linea"></div>
+                            <div class="tema-linea"></div>
+                        </div>
+
+                        <strong>🌙 Tema oscuro</strong>
+                        <small>Una apariencia oscura para reducir el brillo.</small>
+
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="preferencias-acciones">
+
+                <a
+                    href="{% url 'configuracion_inicio' %}"
+                    class="btn-volver"
+                >
+                    Volver
+                </a>
+
+                <button type="submit" class="btn-guardar">
+                    Guardar preferencias
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

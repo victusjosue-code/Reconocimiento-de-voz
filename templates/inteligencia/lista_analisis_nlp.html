@@ -1,0 +1,737 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Análisis NLP | TriageVoz
+{% endblock %}
+
+{% block estilos %}
+
+<link rel="stylesheet" href="{% static 'css/analisis_nlp.css' %}">
+
+<style>
+
+    .nlp-lista-page {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px;
+        box-sizing: border-box;
+    }
+
+    .nlp-lista-hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 32px;
+        margin-bottom: 25px;
+        border-radius: 24px;
+        background:
+            linear-gradient(
+                135deg,
+                #312e81 0%,
+                #4f46e5 48%,
+                #7c3aed 100%
+            );
+        color: white;
+        box-shadow: 0 18px 40px rgba(79, 70, 229, 0.25);
+    }
+
+    .nlp-lista-hero::before {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        right: -70px;
+        top: -100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nlp-lista-hero::after {
+        content: "";
+        position: absolute;
+        width: 140px;
+        height: 140px;
+        right: 180px;
+        bottom: -90px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nlp-lista-icono {
+        position: relative;
+        z-index: 2;
+        width: 75px;
+        height: 75px;
+        min-width: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 38px;
+        box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.05);
+    }
+
+    .nlp-lista-hero-texto {
+        position: relative;
+        z-index: 2;
+    }
+
+    .nlp-lista-hero-texto small {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        opacity: 0.8;
+    }
+
+    .nlp-lista-hero-texto h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 800;
+    }
+
+    .nlp-lista-hero-texto p {
+        margin: 9px 0 0;
+        font-size: 15px;
+        opacity: 0.9;
+        line-height: 1.6;
+    }
+
+
+    /* ESTADÍSTICAS */
+
+    .nlp-estadisticas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .nlp-estadistica {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 90px;
+        padding: 18px 20px;
+        box-sizing: border-box;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .nlp-estadistica-icono {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: #eef2ff;
+        font-size: 22px;
+    }
+
+    .nlp-estadistica-texto span {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.7px;
+        margin-bottom: 4px;
+    }
+
+    .nlp-estadistica-texto strong {
+        color: #111827;
+        font-size: 20px;
+    }
+
+
+    /* TÍTULO DE SECCIÓN */
+
+    .nlp-seccion-titulo {
+        margin: 10px 0 16px;
+    }
+
+    .nlp-seccion-titulo h2 {
+        margin: 0;
+        color: #111827;
+        font-size: 21px;
+    }
+
+    .nlp-seccion-titulo p {
+        margin: 5px 0 0;
+        color: #64748b;
+        font-size: 14px;
+    }
+
+
+    /* LISTA */
+
+    .nlp-transcripciones-lista {
+        display: grid;
+        gap: 17px;
+    }
+
+
+    /* TARJETA */
+
+    .nlp-transcripcion-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 22px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .nlp-transcripcion-item:hover {
+        transform: translateY(-3px);
+        border-color: #c7d2fe;
+        box-shadow: 0 15px 35px rgba(79, 70, 229, 0.13);
+    }
+
+
+    /* ICONO */
+
+    .nlp-transcripcion-icono {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 17px;
+        background: linear-gradient(
+            135deg,
+            #eef2ff,
+            #f5f3ff
+        );
+        border: 1px solid #ddd6fe;
+        font-size: 28px;
+    }
+
+
+    /* INFORMACIÓN */
+
+    .nlp-transcripcion-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .nlp-transcripcion-id {
+        display: inline-block;
+        margin-bottom: 5px;
+        color: #6366f1;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .nlp-transcripcion-info h3 {
+        margin: 0 0 5px;
+        color: #111827;
+        font-size: 18px;
+        font-weight: 800;
+        word-break: break-word;
+    }
+
+    .nlp-transcripcion-audio {
+        margin: 0;
+        color: #64748b;
+        font-size: 13px;
+        word-break: break-word;
+    }
+
+
+    /* DATOS */
+
+    .nlp-transcripcion-datos {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .nlp-dato {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 9px;
+        border-radius: 8px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+
+    /* BOTÓN */
+
+    .nlp-transcripcion-accion {
+        flex-shrink: 0;
+    }
+
+    .nlp-analizar-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 145px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(
+            135deg,
+            #7c3aed,
+            #4f46e5
+        );
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 800;
+        border: none;
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.23);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .nlp-analizar-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 27px rgba(79, 70, 229, 0.35);
+    }
+
+
+    /* SIN RESULTADOS */
+
+    .nlp-vacio {
+        padding: 55px 25px;
+        text-align: center;
+        background: white;
+        border: 1px dashed #cbd5e1;
+        border-radius: 20px;
+    }
+
+    .nlp-vacio-icono {
+        font-size: 45px;
+        margin-bottom: 12px;
+    }
+
+    .nlp-vacio h3 {
+        margin: 0 0 8px;
+        color: #111827;
+        font-size: 20px;
+    }
+
+    .nlp-vacio p {
+        max-width: 520px;
+        margin: 0 auto 20px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .nlp-volver-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 18px;
+        border-radius: 11px;
+        background: #eef2ff;
+        color: #4338ca !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+
+    /* AVISO */
+
+    .nlp-aviso-lista {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 22px;
+        padding: 16px 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        color: #64748b;
+    }
+
+    .nlp-aviso-lista span {
+        font-size: 18px;
+    }
+
+    .nlp-aviso-lista p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+
+        .nlp-estadisticas {
+            grid-template-columns: 1fr;
+        }
+
+        .nlp-transcripcion-item {
+            align-items: flex-start;
+        }
+
+        .nlp-transcripcion-accion {
+            align-self: center;
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .nlp-lista-page {
+            padding: 20px 15px;
+        }
+
+        .nlp-lista-hero {
+            padding: 24px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .nlp-lista-hero-texto h1 {
+            font-size: 28px;
+        }
+
+        .nlp-transcripcion-item {
+            flex-direction: column;
+        }
+
+        .nlp-transcripcion-icono {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+        }
+
+        .nlp-transcripcion-accion {
+            width: 100%;
+        }
+
+        .nlp-analizar-btn {
+            width: 100%;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="nlp-lista-page">
+
+
+    <!-- ==========================================
+         HERO
+    ========================================== -->
+
+    <section class="nlp-lista-hero">
+
+        <div class="nlp-lista-icono">
+            🧠
+        </div>
+
+        <div class="nlp-lista-hero-texto">
+
+            <small>
+                INTELIGENCIA ARTIFICIAL
+            </small>
+
+            <h1>
+                Análisis NLP
+            </h1>
+
+            <p>
+                Selecciona una transcripción para analizar
+                automáticamente su contenido.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         ESTADÍSTICAS
+    ========================================== -->
+
+    <section class="nlp-estadisticas">
+
+        <div class="nlp-estadistica">
+
+            <div class="nlp-estadistica-icono">
+                📝
+            </div>
+
+            <div class="nlp-estadistica-texto">
+
+                <span>
+                    TRANSCRIPCIONES
+                </span>
+
+                <strong>
+                    {{ transcripciones|length }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="nlp-estadistica">
+
+            <div class="nlp-estadistica-icono">
+                🧠
+            </div>
+
+            <div class="nlp-estadistica-texto">
+
+                <span>
+                    MOTOR DE ANÁLISIS
+                </span>
+
+                <strong>
+                    NLP
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="nlp-estadistica">
+
+            <div class="nlp-estadistica-icono">
+                ✓
+            </div>
+
+            <div class="nlp-estadistica-texto">
+
+                <span>
+                    ESTADO
+                </span>
+
+                <strong>
+                    Disponible
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         TÍTULO
+    ========================================== -->
+
+    <div class="nlp-seccion-titulo">
+
+        <h2>
+            Transcripciones disponibles
+        </h2>
+
+        <p>
+            Selecciona una transcripción para iniciar el análisis.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         TRANSCRIPCIONES
+    ========================================== -->
+
+    {% if transcripciones %}
+
+        <section class="nlp-transcripciones-lista">
+
+            {% for transcripcion in transcripciones %}
+
+                <article class="nlp-transcripcion-item">
+
+
+                    <!-- ICONO -->
+
+                    <div class="nlp-transcripcion-icono">
+                        📝
+                    </div>
+
+
+                    <!-- INFORMACIÓN -->
+
+                    <div class="nlp-transcripcion-info">
+
+                        <span class="nlp-transcripcion-id">
+                            TRANSCRIPCIÓN #{{ transcripcion.id }}
+                        </span>
+
+
+                        <h3>
+
+                            {% if transcripcion.audio.paciente %}
+
+                                {{ transcripcion.audio.paciente }}
+
+                            {% else %}
+
+                                Sin paciente asignado
+
+                            {% endif %}
+
+                        </h3>
+
+
+                        <p class="nlp-transcripcion-audio">
+
+                            🎙️
+                            {{ transcripcion.audio.nombre }}
+
+                        </p>
+
+
+                        <div class="nlp-transcripcion-datos">
+
+                            <span class="nlp-dato">
+
+                                📅
+
+                                {{ transcripcion.fecha_creacion|date:"d/m/Y H:i" }}
+
+                            </span>
+
+
+                            <span class="nlp-dato">
+
+                                🌐
+
+                                {{ transcripcion.idioma|upper }}
+
+                            </span>
+
+
+                            <span class="nlp-dato">
+
+                                ✓
+
+                                {{ transcripcion.estado|title }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCIÓN -->
+
+                    <div class="nlp-transcripcion-accion">
+
+                        <a
+                            href="{% url 'analisis_nlp' transcripcion.id %}"
+                            class="nlp-analizar-btn"
+                        >
+
+                            <span>
+                                🧠
+                            </span>
+
+                            <span>
+                                Analizar
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <!-- ======================================
+             SIN TRANSCRIPCIONES
+        ====================================== -->
+
+        <section class="nlp-vacio">
+
+            <div class="nlp-vacio-icono">
+                🧠
+            </div>
+
+            <h3>
+                No hay transcripciones disponibles
+            </h3>
+
+            <p>
+                Primero debes generar una transcripción.
+                Cuando exista texto disponible podrás utilizar
+                el análisis NLP.
+            </p>
+
+            <a
+                href="{% url 'lista_transcripciones' %}"
+                class="nlp-volver-btn"
+            >
+                ← Ir a transcripciones
+            </a>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- ==========================================
+         AVISO
+    ========================================== -->
+
+    <div class="nlp-aviso-lista">
+
+        <span>
+            ℹ️
+        </span>
+
+        <p>
+            El análisis NLP es una herramienta de apoyo para
+            extraer y organizar información del texto. No constituye
+            un diagnóstico médico.
+        </p>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

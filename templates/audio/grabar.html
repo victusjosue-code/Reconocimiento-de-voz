@@ -1,0 +1,613 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Grabación de audio | TriageVoz{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/audio.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="audio-page">
+
+    <div class="audio-encabezado">
+        <div>
+            <span class="audio-etiqueta">CENTRO DE GRABACIÓN</span>
+            <h1>Grabación de audio</h1>
+            <p>Registra las consultas de tus pacientes mediante audio.</p>
+        </div>
+
+        <div class="audio-conexion">
+            <span class="conexion-punto"></span>
+            Sistema disponible
+        </div>
+    </div>
+
+    <div class="audio-resumen">
+        <div class="audio-resumen-card">
+            <div class="resumen-icono azul">◉</div>
+            <div>
+                <span>Grabaciones guardadas</span>
+                <strong>{{ grabaciones|length }}</strong>
+            </div>
+        </div>
+
+        <div class="audio-resumen-card">
+            <div class="resumen-icono verde">♙</div>
+            <div>
+                <span>Pacientes disponibles</span>
+                <strong>{{ pacientes|length }}</strong>
+            </div>
+        </div>
+
+        <div class="audio-resumen-card">
+            <div class="resumen-icono violeta">♫</div>
+            <div>
+                <span>Formato de grabación</span>
+                <strong>WebM / Audio</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="audio-layout">
+
+        <section class="audio-panel-principal">
+
+            <div class="audio-panel-titulo">
+                <div>
+                    <span class="audio-subtitulo">NUEVA SESIÓN</span>
+                    <h2>Estudio de grabación</h2>
+                </div>
+
+                <span class="audio-estado" id="estadoGrabacion">
+                    <span></span>
+                    En espera
+                </span>
+            </div>
+
+            <div class="audio-paciente">
+                <label for="paciente">Seleccionar paciente</label>
+
+                <select id="paciente" required>
+                    <option value="">Selecciona un paciente</option>
+
+                    {% for paciente in pacientes %}
+                    <option value="{{ paciente.id }}">
+                        {{ paciente.nombre_completo }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <small>La grabación quedará asociada al paciente seleccionado.</small>
+            </div>
+
+            <div class="audio-grabadora">
+
+                <div class="audio-circulo" id="circuloMicrofono">
+                    <div class="audio-circulo-interior">
+                        <span id="iconoMicrofono">🎙</span>
+                    </div>
+                </div>
+
+                <div class="audio-tiempo" id="cronometro">
+                    00:00
+                </div>
+
+                <p id="mensajeGrabacion">
+                    Selecciona un paciente y activa tu micrófono.
+                </p>
+
+                <div class="audio-ondas" id="ondas">
+                    {% for i in "1234567890123456789012345678901234567890" %}
+                    <span></span>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            <div class="audio-controles">
+
+                <button type="button" id="btnIniciar" class="btn-audio btn-iniciar">
+                    <span>●</span> Iniciar grabación
+                </button>
+
+                <button type="button" id="btnPausar" class="btn-audio btn-pausar" disabled>
+                    <span>Ⅱ</span> Pausar
+                </button>
+
+                <button type="button" id="btnDetener" class="btn-audio btn-detener" disabled>
+                    <span>■</span> Detener
+                </button>
+
+            </div>
+
+            <div class="audio-reproductor" id="zonaReproduccion" hidden>
+                <div class="reproductor-info">
+                    <strong>Vista previa de la grabación</strong>
+                    <span>Escucha el audio antes de guardarlo.</span>
+                </div>
+
+                <audio id="reproductor" controls></audio>
+            </div>
+
+            <div class="audio-guardar" id="zonaGuardar" hidden>
+
+                <div>
+                    <label for="nombreAudio">Nombre de la grabación</label>
+                    <input
+                        type="text"
+                        id="nombreAudio"
+                        value="Grabación de consulta"
+                        maxlength="150"
+                    >
+                </div>
+
+                <button type="button" id="btnGuardar" class="btn-guardar">
+                    <span>↥</span> Guardar grabación
+                </button>
+
+            </div>
+
+            <div class="audio-alerta" id="mensajeSistema" role="status" hidden></div>
+
+        </section>
+
+        <aside class="audio-panel-lateral">
+
+            <div class="lateral-ilustracion">
+                <div class="ilustracion-circulo circulo-uno"></div>
+                <div class="ilustracion-circulo circulo-dos"></div>
+                <div class="ilustracion-microfono">🎙</div>
+                <span class="ilustracion-particula particula-uno"></span>
+                <span class="ilustracion-particula particula-dos"></span>
+            </div>
+
+            <span class="audio-subtitulo">RECOMENDACIONES</span>
+            <h3>Una buena grabación comienza aquí</h3>
+
+            <div class="audio-consejo">
+                <span>01</span>
+                <div>
+                    <strong>Ambiente silencioso</strong>
+                    <p>Busca un lugar tranquilo para evitar ruidos.</p>
+                </div>
+            </div>
+
+            <div class="audio-consejo">
+                <span>02</span>
+                <div>
+                    <strong>Habla con claridad</strong>
+                    <p>Mantén una distancia adecuada del micrófono.</p>
+                </div>
+            </div>
+
+            <div class="audio-consejo">
+                <span>03</span>
+                <div>
+                    <strong>Verifica el resultado</strong>
+                    <p>Reproduce el audio antes de guardarlo.</p>
+                </div>
+            </div>
+
+            <div class="audio-privacidad">
+                <span>🔒</span>
+                <p>Las grabaciones se almacenan en el sistema y se asocian al paciente seleccionado.</p>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <section class="audio-historial">
+
+        <div class="historial-encabezado">
+            <div>
+                <span class="audio-subtitulo">REGISTROS RECIENTES</span>
+                <h2>Últimas grabaciones</h2>
+            </div>
+
+            <a href="{% url 'lista_audios' %}">Ver historial →</a>
+        </div>
+
+        {% if grabaciones %}
+        <div class="audio-tabla-contenedor">
+            <table class="audio-tabla">
+                <thead>
+                    <tr>
+                        <th>Grabación</th>
+                        <th>Paciente</th>
+                        <th>Duración</th>
+                        <th>Fecha</th>
+                        <th>Audio</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for audio in grabaciones %}
+                    <tr>
+                        <td>
+                            <strong>{{ audio.nombre }}</strong>
+                        </td>
+
+                        <td>{{ audio.paciente.nombre_completo }}</td>
+
+                        <td>{{ audio.duracion }} segundos</td>
+
+                        <td>{{ audio.fecha_grabacion|date:"d/m/Y H:i" }}</td>
+
+                        <td>
+                            <a href="{{ audio.archivo.url }}" target="_blank" rel="noopener">
+                                Escuchar ↗
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="audio-vacio">
+            <div>♫</div>
+            <strong>Aún no hay grabaciones</strong>
+            <p>Las grabaciones que realices aparecerán aquí.</p>
+        </div>
+        {% endif %}
+
+    </section>
+
+</div>
+<form hidden>
+    {% csrf_token %}
+</form>
+
+<form hidden>
+    {% csrf_token %}
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const paciente = document.getElementById("paciente");
+    const btnIniciar = document.getElementById("btnIniciar");
+    const btnPausar = document.getElementById("btnPausar");
+    const btnDetener = document.getElementById("btnDetener");
+    const btnGuardar = document.getElementById("btnGuardar");
+
+    const cronometro = document.getElementById("cronometro");
+    const estado = document.getElementById("estadoGrabacion");
+    const mensaje = document.getElementById("mensajeGrabacion");
+    const mensajeSistema = document.getElementById("mensajeSistema");
+
+    const circulo = document.getElementById("circuloMicrofono");
+    const ondas = document.getElementById("ondas");
+
+    const zonaReproduccion = document.getElementById("zonaReproduccion");
+    const reproductor = document.getElementById("reproductor");
+    const zonaGuardar = document.getElementById("zonaGuardar");
+    const nombreAudio = document.getElementById("nombreAudio");
+
+    let grabador = null;
+    let stream = null;
+    let partes = [];
+    let archivoFinal = null;
+    let segundos = 0;
+    let intervalo = null;
+    let urlAudio = null;
+
+    function mostrarMensaje(texto, tipo = "info") {
+        mensajeSistema.textContent = texto;
+        mensajeSistema.className = "audio-alerta " + tipo;
+        mensajeSistema.hidden = false;
+    }
+    function obtenerCookie(nombre) {
+    let valor = null;
+
+    if (document.cookie && document.cookie !== "") {
+        const cookies = document.cookie.split(";");
+
+        for (let cookie of cookies) {
+            cookie = cookie.trim();
+
+            if (cookie.startsWith(nombre + "=")) {
+                valor = decodeURIComponent(
+                    cookie.substring(nombre.length + 1)
+                );
+                break;
+            }
+        }
+    }
+
+    return valor;
+}
+
+    function actualizarTiempo() {
+        const minutos = Math.floor(segundos / 60);
+        const resto = segundos % 60;
+
+        cronometro.textContent =
+            String(minutos).padStart(2, "0") + ":" +
+            String(resto).padStart(2, "0");
+    }
+
+    function iniciarCronometro() {
+        clearInterval(intervalo);
+
+        intervalo = setInterval(function () {
+            segundos++;
+            actualizarTiempo();
+        }, 1000);
+    }
+
+    function detenerCronometro() {
+        clearInterval(intervalo);
+        intervalo = null;
+    }
+
+    function limpiarStream() {
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+            stream = null;
+        }
+    }
+
+    function tipoAudioCompatible() {
+        if (!window.MediaRecorder) return null;
+
+        const tipos = [
+            "audio/webm;codecs=opus",
+            "audio/webm",
+            "audio/ogg;codecs=opus",
+            "audio/mp4"
+        ];
+
+        return tipos.find(tipo => MediaRecorder.isTypeSupported(tipo)) || "";
+    }
+
+    btnIniciar.addEventListener("click", async function () {
+
+        mensajeSistema.hidden = true;
+
+        if (!paciente.value) {
+            mostrarMensaje("Primero debes seleccionar un paciente.", "error");
+            paciente.focus();
+            return;
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+            mostrarMensaje("Tu navegador no admite la grabación de audio o necesitas abrir el sistema en localhost o mediante HTTPS.", "error");
+            return;
+        }
+
+        try {
+
+            stream = await navigator.mediaDevices.getUserMedia({
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                }
+            });
+
+            partes = [];
+            archivoFinal = null;
+            segundos = 0;
+            actualizarTiempo();
+
+            if (urlAudio) {
+                URL.revokeObjectURL(urlAudio);
+                urlAudio = null;
+            }
+
+            reproductor.removeAttribute("src");
+            zonaReproduccion.hidden = true;
+            zonaGuardar.hidden = true;
+
+            const tipo = tipoAudioCompatible();
+
+            const opciones = tipo ? { mimeType: tipo } : {};
+
+            grabador = new MediaRecorder(stream, opciones);
+
+            grabador.addEventListener("dataavailable", function (evento) {
+                if (evento.data && evento.data.size > 0) {
+                    partes.push(evento.data);
+                }
+            });
+
+            grabador.addEventListener("stop", function () {
+
+                const mime = grabador.mimeType || "audio/webm";
+
+                archivoFinal = new Blob(partes, { type: mime });
+
+                if (!archivoFinal.size) {
+                    mostrarMensaje("No se obtuvo audio. Intenta grabar nuevamente.", "error");
+                    limpiarStream();
+                    return;
+                }
+
+                urlAudio = URL.createObjectURL(archivoFinal);
+                reproductor.src = urlAudio;
+
+                zonaReproduccion.hidden = false;
+                zonaGuardar.hidden = false;
+
+                mensaje.textContent = "Grabación finalizada. Puedes escucharla y guardarla.";
+                estado.innerHTML = "<span></span> Audio listo";
+
+                circulo.classList.remove("grabando");
+                ondas.classList.remove("ondas-activas");
+
+                btnIniciar.disabled = false;
+                btnPausar.disabled = true;
+                btnDetener.disabled = true;
+                btnPausar.innerHTML = "<span>Ⅱ</span> Pausar";
+
+                limpiarStream();
+
+            });
+
+            grabador.start(1000);
+
+            iniciarCronometro();
+
+            estado.innerHTML = "<span></span> Grabando";
+            mensaje.textContent = "El micrófono está capturando audio. Habla con claridad.";
+
+            circulo.classList.add("grabando");
+            ondas.classList.add("ondas-activas");
+
+            btnIniciar.disabled = true;
+            btnPausar.disabled = false;
+            btnDetener.disabled = false;
+
+            mostrarMensaje("Grabación iniciada correctamente.", "exito");
+
+        } catch (error) {
+
+            limpiarStream();
+
+            let texto = "No fue posible acceder al micrófono.";
+
+            if (error.name === "NotAllowedError") {
+                texto = "Permite el acceso al micrófono desde los permisos del navegador.";
+            } else if (error.name === "NotFoundError") {
+                texto = "No se encontró ningún micrófono conectado.";
+            } else if (error.name === "NotReadableError") {
+                texto = "El micrófono está siendo utilizado por otra aplicación.";
+            }
+
+            mostrarMensaje(texto, "error");
+        }
+
+    });
+
+    btnPausar.addEventListener("click", function () {
+
+        if (!grabador) return;
+
+        if (grabador.state === "recording") {
+
+            grabador.pause();
+            detenerCronometro();
+
+            btnPausar.innerHTML = "<span>▶</span> Reanudar";
+            mensaje.textContent = "Grabación pausada.";
+            estado.innerHTML = "<span></span> En pausa";
+
+            circulo.classList.remove("grabando");
+            ondas.classList.remove("ondas-activas");
+
+        } else if (grabador.state === "paused") {
+
+            grabador.resume();
+            iniciarCronometro();
+
+            btnPausar.innerHTML = "<span>Ⅱ</span> Pausar";
+            mensaje.textContent = "La grabación continúa.";
+            estado.innerHTML = "<span></span> Grabando";
+
+            circulo.classList.add("grabando");
+            ondas.classList.add("ondas-activas");
+        }
+
+    });
+
+    btnDetener.addEventListener("click", function () {
+
+        if (!grabador || grabador.state === "inactive") return;
+
+        detenerCronometro();
+        grabador.stop();
+
+    });
+
+    btnGuardar.addEventListener("click", async function () {
+
+        if (!archivoFinal || !paciente.value) {
+            mostrarMensaje("No hay una grabación lista para guardar.", "error");
+            return;
+        }
+
+        const datos = new FormData();
+
+        datos.append("paciente", paciente.value);
+        datos.append("nombre", nombreAudio.value.trim() || "Grabación de consulta");
+        datos.append("duracion", segundos);
+        datos.append("archivo", archivoFinal, "grabacion.webm");
+
+        const token = document.querySelector(
+    'input[name="csrfmiddlewaretoken"]'
+);
+
+if (!token || !token.value) {
+    mostrarMensaje(
+        "No se encontró el token CSRF. Recarga la página e inténtalo nuevamente.",
+        "error"
+    );
+    return;
+}
+
+        if (!token) {
+            mostrarMensaje("No se encontró el token de seguridad del formulario.", "error");
+            return;
+        }
+
+        datos.append("csrfmiddlewaretoken", token.value);
+
+        btnGuardar.disabled = true;
+        btnGuardar.textContent = "Guardando...";
+
+        try {
+
+            const respuesta = await fetch("{% url 'grabar_audio' %}", {
+                method: "POST",
+                body: datos,
+                headers: {
+                    "X-CSRFToken": token.value
+                }
+            });
+
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok || !resultado.ok) {
+                throw new Error(resultado.mensaje || "No se pudo guardar el audio.");
+            }
+
+            mostrarMensaje(resultado.mensaje, "exito");
+
+            archivoFinal = null;
+
+            setTimeout(function () {
+                window.location.reload();
+            }, 1200);
+
+        } catch (error) {
+
+            mostrarMensaje(error.message || "Error al guardar la grabación.", "error");
+
+        } finally {
+
+            btnGuardar.disabled = false;
+            btnGuardar.innerHTML = "<span>↥</span> Guardar grabación";
+
+        }
+
+    });
+
+    window.addEventListener("beforeunload", function () {
+        detenerCronometro();
+        limpiarStream();
+
+        if (urlAudio) {
+            URL.revokeObjectURL(urlAudio);
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

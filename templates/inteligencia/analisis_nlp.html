@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}
+Análisis NLP | TriageVoz
+{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/analisis_nlp.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="nlp-page">
+
+    <!-- HERO -->
+
+    <section class="nlp-hero">
+
+        <div class="nlp-hero-icono">
+            🧠
+        </div>
+
+        <div class="nlp-hero-texto">
+
+            <span class="nlp-etiqueta">
+                INTELIGENCIA ARTIFICIAL
+            </span>
+
+            <h1>
+                Análisis NLP
+            </h1>
+
+            <p>
+                Selecciona una transcripción para analizar
+                automáticamente su contenido.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMACIÓN -->
+
+    <section class="nlp-paciente">
+
+        <div class="nlp-paciente-item">
+
+            <span class="nlp-paciente-label">
+                TRANSCRIPCIONES
+            </span>
+
+            <strong>
+                {{ transcripciones|length }}
+            </strong>
+
+        </div>
+
+        <div class="nlp-paciente-item">
+
+            <span class="nlp-paciente-label">
+                MOTOR
+            </span>
+
+            <strong>
+                NLP
+            </strong>
+
+        </div>
+
+        <div class="nlp-paciente-item">
+
+            <span class="nlp-paciente-label">
+                ESTADO
+            </span>
+
+            <strong>
+                Disponible
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTA -->
+
+    {% if transcripciones %}
+
+        <section class="nlp-lista">
+
+            {% for transcripcion in transcripciones %}
+
+                <article class="nlp-selector-card">
+
+                    <div class="nlp-selector-icono">
+                        📝
+                    </div>
+
+                    <div class="nlp-selector-info">
+
+                        <span class="nlp-selector-label">
+                            TRANSCRIPCIÓN #{{ transcripcion.id }}
+                        </span>
+
+                        <h2>
+                            {% if transcripcion.audio.paciente %}
+                                {{ transcripcion.audio.paciente }}
+                            {% else %}
+                                Sin paciente asignado
+                            {% endif %}
+                        </h2>
+
+                        <p class="nlp-selector-audio">
+                            🎙️ {{ transcripcion.audio.nombre }}
+                        </p>
+
+                        <div class="nlp-selector-meta">
+
+                            <span>
+                                📅
+                                {{ transcripcion.fecha_creacion|date:"d/m/Y H:i" }}
+                            </span>
+
+                            <span>
+                                🌐
+                                {{ transcripcion.idioma|upper }}
+                            </span>
+
+                            <span>
+                                ✓
+                                {{ transcripcion.estado|title }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="nlp-selector-accion">
+
+                        <a
+                            href="{% url 'analisis_nlp' transcripcion.id %}"
+                            class="nlp-btn nlp-btn-analizar"
+                        >
+                            🧠
+                            Analizar
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <section class="nlp-sin-analisis">
+
+            <div class="sin-analisis-icono">
+                🧠
+            </div>
+
+            <h3>
+                No hay transcripciones disponibles
+            </h3>
+
+            <p>
+                Primero debes generar una transcripción
+                para poder utilizar el análisis NLP.
+            </p>
+
+            <a
+                href="{% url 'lista_transcripciones' %}"
+                class="nlp-btn nlp-btn-volver"
+            >
+                ← Ir a transcripciones
+            </a>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- AVISO -->
+
+    <div class="nlp-aviso">
+
+        <span>
+            ℹ️
+        </span>
+
+        <p>
+            El análisis NLP es una herramienta de apoyo para
+            extraer y organizar información del texto. No constituye
+            un diagnóstico médico.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

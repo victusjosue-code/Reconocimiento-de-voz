@@ -1,0 +1,1589 @@
+{% extends 'base_publica.html' %}
+
+{% block titulo %}TriageVoz | Iniciar sesión{% endblock %}
+
+{% block contenido %}
+
+<style>
+
+/* ==========================================================
+   TRIAGEVOZ LOGIN
+========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 50%, rgba(0, 140, 255, .18), transparent 32%),
+        radial-gradient(circle at 80% 20%, rgba(0, 220, 255, .12), transparent 30%),
+        linear-gradient(135deg, #030b16 0%, #07182b 50%, #020914 100%);
+
+    color: #ffffff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+/* ==========================================================
+   FONDO ANIMADO
+========================================================== */
+
+.login-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+
+/* CUADRÍCULA */
+
+.grid {
+    position: absolute;
+    inset: -100px;
+
+    background-image:
+        linear-gradient(rgba(0, 174, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 174, 255, .045) 1px, transparent 1px);
+
+    background-size: 45px 45px;
+
+    transform: perspective(500px) rotateX(60deg) scale(1.5);
+
+    transform-origin: center bottom;
+
+    animation: gridMove 12s linear infinite;
+}
+
+
+/* LUCES */
+
+.light {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    filter: blur(90px);
+
+    opacity: .18;
+
+    animation: lightMove 8s ease-in-out infinite alternate;
+}
+
+.light-one {
+    background: #007bff;
+    top: -250px;
+    left: -200px;
+}
+
+.light-two {
+    background: #00d9ff;
+    right: -250px;
+    bottom: -200px;
+
+    animation-delay: 2s;
+}
+
+
+/* PARTÍCULAS */
+
+.particle {
+    position: absolute;
+
+    width: 3px;
+    height: 3px;
+
+    background: #4bdcff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #00cfff;
+
+    animation: particleFloat linear infinite;
+}
+
+.p1 {
+    left: 10%;
+    top: 70%;
+    animation-duration: 7s;
+}
+
+.p2 {
+    left: 25%;
+    top: 30%;
+    animation-duration: 9s;
+}
+
+.p3 {
+    left: 45%;
+    top: 80%;
+    animation-duration: 6s;
+}
+
+.p4 {
+    left: 65%;
+    top: 25%;
+    animation-duration: 8s;
+}
+
+.p5 {
+    left: 80%;
+    top: 65%;
+    animation-duration: 10s;
+}
+
+.p6 {
+    left: 90%;
+    top: 35%;
+    animation-duration: 7s;
+}
+
+.p7 {
+    left: 55%;
+    top: 50%;
+    animation-duration: 11s;
+}
+
+.p8 {
+    left: 15%;
+    top: 15%;
+    animation-duration: 8s;
+}
+
+
+/* ==========================================================
+   CONTENEDOR
+========================================================== */
+
+.login-container {
+    position: relative;
+    z-index: 10;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 25px;
+}
+
+
+/* ==========================================================
+   TARJETA PRINCIPAL
+========================================================== */
+
+.login-box {
+
+    width: min(1000px, 100%);
+
+    min-height: 600px;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    background: rgba(5, 18, 33, .82);
+
+    border: 1px solid rgba(90, 210, 255, .18);
+
+    box-shadow:
+        0 40px 100px rgba(0, 0, 0, .55),
+        0 0 80px rgba(0, 140, 255, .08);
+
+    backdrop-filter: blur(30px);
+
+    animation: boxEntrance 1s cubic-bezier(.2,.8,.2,1);
+}
+
+
+/* ==========================================================
+   PANEL IZQUIERDO
+========================================================== */
+
+.login-info {
+
+    position: relative;
+
+    padding: 55px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(7, 31, 55, .9),
+            rgba(4, 16, 29, .7)
+        );
+
+    border-right: 1px solid rgba(255,255,255,.06);
+
+    overflow: hidden;
+}
+
+
+/* LÍNEA LUMINOSA */
+
+.login-info::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 195, 255, .12);
+
+    right: -120px;
+    bottom: -120px;
+
+    animation: rotateSlow 15s linear infinite;
+}
+
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.logo-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+}
+
+.logo {
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087cff,
+            #00d9ff
+        );
+
+    font-size: 18px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 0 30px rgba(0, 153, 255, .4);
+
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.logo-text {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.logo-text strong {
+
+    font-size: 22px;
+
+    letter-spacing: -.5px;
+}
+
+.logo-text span {
+
+    color: #718ba6;
+
+    font-size: 10px;
+
+    margin-top: 3px;
+}
+
+
+/* ==========================================================
+   TEXTO
+========================================================== */
+
+.info-content {
+
+    position: relative;
+    z-index: 2;
+}
+
+.system-status {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 13px;
+
+    border-radius: 30px;
+
+    background: rgba(0, 220, 170, .06);
+
+    border: 1px solid rgba(0, 220, 170, .15);
+
+    color: #53e9bc;
+
+    font-size: 9px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+}
+
+.status-light {
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #32e09b;
+
+    box-shadow:
+        0 0 12px #32e09b;
+
+    animation: statusBlink 1.5s infinite;
+}
+
+.info-content h1 {
+
+    margin: 25px 0 18px;
+
+    font-size: clamp(38px, 5vw, 62px);
+
+    line-height: .95;
+
+    letter-spacing: -3px;
+}
+
+.info-content h1 span {
+
+    display: block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #25d5ff,
+            #1485ff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+.info-content p {
+
+    max-width: 500px;
+
+    color: #8298ae;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+
+/* ==========================================================
+   ONDA DE VOZ
+========================================================== */
+
+.voice-animation {
+
+    height: 95px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 30px;
+}
+
+.voice-bar {
+
+    width: 4px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            to top,
+            #087cff,
+            #2ee1ff
+        );
+
+    box-shadow:
+        0 0 10px rgba(0, 200, 255, .5);
+
+    animation: voiceWave .9s ease-in-out infinite alternate;
+}
+
+.voice-bar:nth-child(1) { height: 22px; animation-delay: .1s; }
+.voice-bar:nth-child(2) { height: 38px; animation-delay: .2s; }
+.voice-bar:nth-child(3) { height: 62px; animation-delay: .3s; }
+.voice-bar:nth-child(4) { height: 30px; animation-delay: .4s; }
+.voice-bar:nth-child(5) { height: 75px; animation-delay: .5s; }
+.voice-bar:nth-child(6) { height: 45px; animation-delay: .6s; }
+.voice-bar:nth-child(7) { height: 82px; animation-delay: .7s; }
+.voice-bar:nth-child(8) { height: 50px; animation-delay: .8s; }
+.voice-bar:nth-child(9) { height: 70px; animation-delay: .9s; }
+.voice-bar:nth-child(10) { height: 35px; animation-delay: 1s; }
+.voice-bar:nth-child(11) { height: 58px; animation-delay: .4s; }
+.voice-bar:nth-child(12) { height: 27px; animation-delay: .2s; }
+
+
+/* ==========================================================
+   FLUJO
+========================================================== */
+
+.flow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.flow-step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    color: #637d98;
+
+    font-size: 9px;
+}
+
+.flow-step span {
+
+    width: 25px;
+    height: 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: rgba(0, 125, 255, .08);
+
+    color: #2acfff;
+}
+
+.flow-arrow {
+
+    color: #29435f;
+
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   PANEL DERECHO
+========================================================== */
+
+.login-form-panel {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 50px;
+}
+
+
+/* ==========================================================
+   FORMULARIO
+========================================================== */
+
+.form-content {
+
+    width: 100%;
+
+    max-width: 340px;
+
+    animation: formEntrance 1s .15s both;
+}
+
+.form-header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.form-header .mini {
+
+    color: #28d3f4;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.form-header h2 {
+
+    margin: 9px 0 8px;
+
+    font-size: 30px;
+
+    letter-spacing: -1px;
+}
+
+.form-header p {
+
+    margin: 0;
+
+    color: #71869e;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   ICONO CENTRAL
+========================================================== */
+
+.login-icon {
+
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 20px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087cff,
+            #00d9ff
+        );
+
+    box-shadow:
+        0 0 40px rgba(0, 145, 255, .3);
+
+    animation: iconPulse 3s infinite;
+}
+
+.login-icon span {
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+
+/* ==========================================================
+   MENSAJES
+========================================================== */
+
+.messages {
+
+    margin-bottom: 18px;
+}
+
+.message {
+
+    padding: 11px 13px;
+
+    border-radius: 10px;
+
+    color: #ffb4b4;
+
+    background: rgba(255, 55, 55, .08);
+
+    border: 1px solid rgba(255, 55, 55, .18);
+
+    font-size: 10px;
+}
+
+
+/* ==========================================================
+   CAMPOS
+========================================================== */
+
+.field {
+
+    margin-bottom: 18px;
+}
+
+.field label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #b9c9da;
+
+    font-size: 10px;
+
+    font-weight: bold;
+}
+
+.input {
+
+    position: relative;
+}
+
+.input-icon {
+
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #55718c;
+
+    font-size: 14px;
+
+    z-index: 2;
+
+    transition: .3s;
+}
+
+.input input {
+
+    width: 100%;
+
+    height: 50px;
+
+    border-radius: 11px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    background: rgba(255,255,255,.035);
+
+    outline: none;
+
+    padding: 0 42px;
+
+    color: white;
+
+    font-size: 11px;
+
+    transition: .3s;
+}
+
+.input input::placeholder {
+
+    color: #4f667d;
+}
+
+.input input:focus {
+
+    border-color: #118bff;
+
+    background: rgba(0, 125, 255, .05);
+
+    box-shadow:
+        0 0 0 4px rgba(0, 130, 255, .08);
+}
+
+.input:focus-within .input-icon {
+
+    color: #25d7ff;
+}
+
+
+/* ==========================================================
+   MOSTRAR CONTRASEÑA
+========================================================== */
+
+.password-button {
+
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 32px;
+    height: 32px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #59728b;
+
+    cursor: pointer;
+
+    border-radius: 7px;
+
+    transition: .2s;
+}
+
+.password-button:hover {
+
+    color: #27d5f5;
+
+    background: rgba(0, 180, 255, .08);
+}
+
+
+/* ==========================================================
+   BOTÓN
+========================================================== */
+
+.login-button {
+
+    width: 100%;
+
+    height: 52px;
+
+    margin-top: 7px;
+
+    border: 0;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            100deg,
+            #075ad8,
+            #078cff,
+            #14cde5
+        );
+
+    box-shadow:
+        0 12px 30px rgba(0, 125, 255, .22);
+
+    transition:
+        transform .2s,
+        box-shadow .2s;
+}
+
+.login-button::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 70%;
+
+    height: 100%;
+
+    top: 0;
+
+    left: -100%;
+
+    transform: skewX(-20deg);
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.3),
+            transparent
+        );
+
+    animation: buttonShine 3s infinite;
+}
+
+.login-button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(0, 140, 255, .38);
+}
+
+.login-button:active {
+
+    transform: translateY(0);
+}
+
+.button-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+}
+
+.arrow {
+
+    font-size: 16px;
+
+    transition: .2s;
+}
+
+.login-button:hover .arrow {
+
+    transform: translateX(5px);
+}
+
+
+/* ==========================================================
+   REGISTRO
+========================================================== */
+
+.register {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.register p {
+
+    color: #667e97;
+
+    font-size: 10px;
+
+    margin: 0 0 7px;
+}
+
+.register a {
+
+    color: #26d2f3;
+
+    font-size: 10px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.register a:hover {
+
+    color: white;
+}
+
+
+/* ==========================================================
+   SEGURIDAD
+========================================================== */
+
+.security {
+
+    margin-top: 22px;
+
+    text-align: center;
+
+    color: #455e77;
+
+    font-size: 8px;
+}
+
+.security span {
+
+    color: #3de19b;
+}
+
+
+/* ==========================================================
+   ANIMACIONES
+========================================================== */
+
+@keyframes boxEntrance {
+
+    from {
+        opacity: 0;
+        transform: scale(.96) translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes formEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes gridMove {
+
+    from {
+        transform:
+            perspective(500px)
+            rotateX(60deg)
+            translateY(0)
+            scale(1.5);
+    }
+
+    to {
+        transform:
+            perspective(500px)
+            rotateX(60deg)
+            translateY(45px)
+            scale(1.5);
+    }
+}
+
+@keyframes lightMove {
+
+    from {
+        transform: translate(0,0) scale(1);
+    }
+
+    to {
+        transform: translate(80px,50px) scale(1.2);
+    }
+}
+
+@keyframes particleFloat {
+
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-180px);
+        opacity: 0;
+    }
+}
+
+@keyframes logoFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes statusBlink {
+
+    0%,100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: .35;
+        transform: scale(.7);
+    }
+}
+
+@keyframes textGlow {
+
+    0%,100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.25);
+    }
+}
+
+@keyframes voiceWave {
+
+    from {
+        transform: scaleY(.45);
+        opacity: .5;
+    }
+
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes iconPulse {
+
+    0%,100% {
+        box-shadow:
+            0 0 35px rgba(0,145,255,.3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 65px rgba(0,200,255,.55);
+    }
+}
+
+@keyframes buttonShine {
+
+    0% {
+        left: -100%;
+    }
+
+    35%,100% {
+        left: 130%;
+    }
+}
+
+@keyframes rotateSlow {
+
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 850px) {
+
+    .login-box {
+
+        grid-template-columns: 1fr;
+
+        max-width: 500px;
+
+        min-height: auto;
+    }
+
+    .login-info {
+
+        display: none;
+    }
+
+    .login-form-panel {
+
+        padding: 45px 30px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .login-container {
+
+        padding: 20px 15px;
+    }
+
+    .login-box {
+
+        border-radius: 20px;
+    }
+
+    .login-form-panel {
+
+        padding: 35px 22px;
+    }
+
+    .form-header h2 {
+
+        font-size: 26px;
+    }
+}
+
+</style>
+
+
+<!-- ==========================================================
+     PÁGINA
+========================================================== -->
+
+<div class="login-page">
+
+
+    <!-- FONDO -->
+
+    <div class="login-background">
+
+        <div class="grid"></div>
+
+        <div class="light light-one"></div>
+        <div class="light light-two"></div>
+
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+        <div class="particle p6"></div>
+        <div class="particle p7"></div>
+        <div class="particle p8"></div>
+
+    </div>
+
+
+
+    <!-- CONTENEDOR -->
+
+    <div class="login-container">
+
+
+        <!-- TARJETA -->
+
+        <div class="login-box">
+
+
+            <!-- =================================================
+                 INFORMACIÓN
+            ================================================== -->
+
+            <section class="login-info">
+
+
+                <!-- LOGO -->
+
+                <div class="logo-area">
+
+                    <div class="logo">
+                        TV
+                    </div>
+
+                    <div class="logo-text">
+
+                        <strong>
+                            TriageVoz
+                        </strong>
+
+                        <span>
+                            Sistema de reconocimiento
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CONTENIDO -->
+
+                <div class="info-content">
+
+
+                    <div class="system-status">
+
+                        <span class="status-light"></span>
+
+                        SISTEMA ACTIVO
+
+                    </div>
+
+
+                    <h1>
+
+                        La tecnología
+                        <span>que escucha.</span>
+
+                    </h1>
+
+
+                    <p>
+
+                        Plataforma de reconocimiento de voz para
+                        apoyar el registro, transcripción y análisis
+                        de la información del paciente durante el triage.
+
+                    </p>
+
+
+
+                    <!-- ONDA -->
+
+                    <div class="voice-animation">
+
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+                        <div class="voice-bar"></div>
+
+                    </div>
+
+
+
+                    <!-- FLUJO -->
+
+                    <div class="flow">
+
+                        <div class="flow-step">
+
+                            <span>🎙</span>
+
+                            Voz
+
+                        </div>
+
+                        <div class="flow-arrow">
+                            →
+                        </div>
+
+                        <div class="flow-step">
+
+                            <span>▤</span>
+
+                            Texto
+
+                        </div>
+
+                        <div class="flow-arrow">
+                            →
+                        </div>
+
+                        <div class="flow-step">
+
+                            <span>⌁</span>
+
+                            Análisis
+
+                        </div>
+
+                        <div class="flow-arrow">
+                            →
+                        </div>
+
+                        <div class="flow-step">
+
+                            <span>✚</span>
+
+                            Triage
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div style="
+                    color:#526b84;
+                    font-size:9px;
+                ">
+                    TriageVoz · Tecnología que escucha al paciente
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 LOGIN
+            ================================================== -->
+
+            <section class="login-form-panel">
+
+
+                <div class="form-content">
+
+
+                    <!-- ICONO -->
+
+                    <div class="login-icon">
+
+                        <span>
+                            TV
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- CABECERA -->
+
+                    <div class="form-header">
+
+                        <span class="mini">
+                            ACCESO AL SISTEMA
+                        </span>
+
+                        <h2>
+                            Bienvenido
+                        </h2>
+
+                        <p>
+                            Ingresa tus credenciales para continuar
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- MENSAJES -->
+
+                    {% if messages %}
+
+                        <div class="messages">
+
+                            {% for message in messages %}
+
+                                <div class="message">
+                                    {{ message }}
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+
+                    <!-- FORMULARIO -->
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+
+
+                        <!-- USUARIO -->
+
+                        <div class="field">
+
+                            <label for="username">
+                                NOMBRE DE USUARIO
+                            </label>
+
+                            <div class="input">
+
+                                <span class="input-icon">
+                                    ♙
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="username"
+                                    name="username"
+                                    placeholder="Escribe tu usuario"
+                                    autocomplete="username"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- CONTRASEÑA -->
+
+                        <div class="field">
+
+                            <label for="password">
+                                CONTRASEÑA
+                            </label>
+
+                            <div class="input">
+
+                                <span class="input-icon">
+                                    ◈
+                                </span>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    placeholder="Escribe tu contraseña"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    class="password-button"
+                                    onclick="togglePassword()"
+                                >
+                                    ◉
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- BOTÓN -->
+
+                        <button
+                            type="submit"
+                            class="login-button"
+                        >
+
+                            <span class="button-content">
+
+                                <span>
+                                    ↪
+                                </span>
+
+                                <span>
+                                    INICIAR SESIÓN
+                                </span>
+
+                                <span class="arrow">
+                                    →
+                                </span>
+
+                            </span>
+
+                        </button>
+
+                    </form>
+
+
+
+                    <!-- REGISTRO -->
+
+                    <div class="register">
+
+                        <p>
+                            ¿Todavía no tienes una cuenta?
+                        </p>
+
+                        <a href="{% url 'registro' %}">
+                            Crear una cuenta →
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- SEGURIDAD -->
+
+                    <div class="security">
+
+                        <span>●</span>
+                        Sistema protegido · TriageVoz
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+function togglePassword() {
+
+    const input = document.getElementById("password");
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+    } else {
+
+        input.type = "password";
+
+    }
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Crear cuenta | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<section class="login-contenedor">
+
+    <div class="login-tarjeta">
+
+        <div class="login-icono">
+            <span>TV</span>
+        </div>
+
+        <h2>Crear una cuenta</h2>
+
+        <p class="login-descripcion">
+            Regístrate para comenzar a utilizar TriageVoz
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensaje">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="campo">
+                <label for="username">Nombre de usuario</label>
+                <input type="text"
+                       id="username"
+                       name="username"
+                       placeholder="Crea un nombre de usuario"
+                       autocomplete="username"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="first_name">Nombre completo</label>
+                <input type="text"
+                       id="first_name"
+                       name="first_name"
+                       placeholder="Escribe tu nombre"
+                       autocomplete="name"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="email">Correo electrónico</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="ejemplo@correo.com"
+                       autocomplete="email"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="password1">Contraseña</label>
+                <input type="password"
+                       id="password1"
+                       name="password1"
+                       placeholder="Crea una contraseña"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="password2">Confirmar contraseña</label>
+                <input type="password"
+                       id="password2"
+                       name="password2"
+                       placeholder="Repite tu contraseña"
+                       autocomplete="new-password"
+                       required>
+            </div>
+
+            <button type="submit" class="boton-principal">
+                Crear cuenta
+            </button>
+        </form>
+
+        <div class="login-registro">
+            <p>¿Ya tienes una cuenta?</p>
+            <a href="{% url 'login' %}">
+                Iniciar sesión
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

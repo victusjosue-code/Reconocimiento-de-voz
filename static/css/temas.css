@@ -1,0 +1,275 @@
+
+/* =====================================================
+   TRIAGEVOZ — SISTEMA GLOBAL DE TEMAS
+   CONTRASTE GENERAL PARA TODOS LOS MODULOS
+===================================================== */
+
+body.tema-claro {
+    --tv-fondo: #f4f6fb;
+    --tv-superficie: #ffffff;
+    --tv-superficie-secundaria: #f8fafc;
+    --tv-texto: #1f2937;
+    --tv-texto-secundario: #64748b;
+    --tv-borde: #e2e8f0;
+    --tv-input: #ffffff;
+    --tv-sombra: rgba(0,0,0,.06);
+}
+
+body.tema-oscuro {
+    --tv-fondo: #0f172a;
+    --tv-superficie: #1e293b;
+    --tv-superficie-secundaria: #263449;
+    --tv-texto: #f1f5f9;
+    --tv-texto-secundario: #cbd5e1;
+    --tv-borde: #475569;
+    --tv-input: #263449;
+    --tv-sombra: rgba(0,0,0,.25);
+}
+
+/* FONDO GENERAL */
+
+body.tema-oscuro,
+body.tema-oscuro .app,
+body.tema-oscuro .contenido-principal {
+    background-color: var(--tv-fondo);
+    color: var(--tv-texto);
+}
+
+/* =====================================================
+   TARJETAS Y CONTENEDORES
+===================================================== */
+
+body.tema-oscuro .contenido-principal .card,
+body.tema-oscuro .contenido-principal .tarjeta,
+body.tema-oscuro .contenido-principal .panel,
+body.tema-oscuro .contenido-principal .panel-card,
+body.tema-oscuro .contenido-principal .dashboard-card,
+body.tema-oscuro .contenido-principal .contenido-card,
+body.tema-oscuro .contenido-principal .form-card,
+body.tema-oscuro .contenido-principal .tabla-card,
+body.tema-oscuro .contenido-principal .seccion-card,
+body.tema-oscuro .contenido-principal .config-card,
+body.tema-oscuro .contenido-principal .preferencias-card,
+body.tema-oscuro .contenido-principal .perfil-card,
+body.tema-oscuro .contenido-principal .audio-card,
+body.tema-oscuro .contenido-principal .transcripcion-card,
+body.tema-oscuro .contenido-principal .triage-card,
+body.tema-oscuro .contenido-principal .reporte-card,
+body.tema-oscuro .contenido-principal .paciente-stat-card,
+body.tema-oscuro .contenido-principal .pacientes-card,
+body.tema-oscuro .contenido-principal .info-mini-card,
+body.tema-oscuro .contenido-principal .usuario-stat,
+body.tema-oscuro .contenido-principal .usuarios-card,
+body.tema-oscuro .contenido-principal .estadistica,
+body.tema-oscuro .contenido-principal .panel-inicio,
+body.tema-oscuro .contenido-principal .escucha-card {
+    background-color: var(--tv-superficie) !important;
+    color: var(--tv-texto) !important;
+    border-color: var(--tv-borde) !important;
+    box-shadow: 0 8px 25px var(--tv-sombra);
+}
+
+/* =====================================================
+   ENCABEZADOS DE TARJETAS
+===================================================== */
+
+body.tema-oscuro .contenido-principal .card-header,
+body.tema-oscuro .contenido-principal .card-footer,
+body.tema-oscuro .contenido-principal .pacientes-card-header,
+body.tema-oscuro .contenido-principal .pacientes-card-footer,
+body.tema-oscuro .contenido-principal .usuarios-card-header,
+body.tema-oscuro .contenido-principal .usuarios-herramientas,
+body.tema-oscuro .contenido-principal .usuarios-pie {
+    background-color: var(--tv-superficie-secundaria) !important;
+    border-color: var(--tv-borde) !important;
+}
+
+/* =====================================================
+   TITULOS Y TEXTOS
+===================================================== */
+
+body.tema-oscuro .contenido-principal h1,
+body.tema-oscuro .contenido-principal h2,
+body.tema-oscuro .contenido-principal h3,
+body.tema-oscuro .contenido-principal h4,
+body.tema-oscuro .contenido-principal h5,
+body.tema-oscuro .contenido-principal h6,
+body.tema-oscuro .contenido-principal .titulo,
+body.tema-oscuro .contenido-principal .subtitulo,
+body.tema-oscuro .contenido-principal .card-title,
+body.tema-oscuro .contenido-principal .panel-title,
+body.tema-oscuro .contenido-principal .section-title {
+    color: #f8fafc !important;
+    opacity: 1 !important;
+}
+
+/* TEXTOS GENERALES */
+
+body.tema-oscuro .contenido-principal p,
+body.tema-oscuro .contenido-principal label,
+body.tema-oscuro .contenido-principal li,
+body.tema-oscuro .contenido-principal td,
+body.tema-oscuro .contenido-principal th,
+body.tema-oscuro .contenido-principal strong,
+body.tema-oscuro .contenido-principal b {
+    opacity: 1;
+}
+
+/* TEXTOS SECUNDARIOS */
+
+body.tema-oscuro .contenido-principal small,
+body.tema-oscuro .contenido-principal .text-muted,
+body.tema-oscuro .contenido-principal .texto-secundario,
+body.tema-oscuro .contenido-principal .descripcion,
+body.tema-oscuro .contenido-principal .subtexto {
+    color: #cbd5e1 !important;
+    opacity: 1 !important;
+}
+
+/* =====================================================
+   GRABACION Y AUDIO
+===================================================== */
+
+body.tema-oscuro .contenido-principal .audio-page,
+body.tema-oscuro .contenido-principal .audio-page h1,
+body.tema-oscuro .contenido-principal .audio-page h2,
+body.tema-oscuro .contenido-principal .audio-page h3,
+body.tema-oscuro .contenido-principal .audio-page strong {
+    color: #f1f5f9 !important;
+    opacity: 1 !important;
+}
+
+body.tema-oscuro .contenido-principal .audio-page p,
+body.tema-oscuro .contenido-principal .audio-page small,
+body.tema-oscuro .contenido-principal .audio-page span {
+    color: #cbd5e1;
+}
+
+/* =====================================================
+   FORMULARIOS
+===================================================== */
+
+body.tema-oscuro .contenido-principal input:not([type="checkbox"]):not([type="radio"]),
+body.tema-oscuro .contenido-principal select,
+body.tema-oscuro .contenido-principal textarea {
+    background-color: var(--tv-input) !important;
+    color: #f8fafc !important;
+    border-color: var(--tv-borde) !important;
+}
+
+body.tema-oscuro .contenido-principal input::placeholder,
+body.tema-oscuro .contenido-principal textarea::placeholder {
+    color: #a8b6c9 !important;
+    opacity: 1;
+}
+
+/* =====================================================
+   TABLAS
+===================================================== */
+
+body.tema-oscuro .contenido-principal table {
+    background-color: var(--tv-superficie);
+    color: var(--tv-texto);
+}
+
+body.tema-oscuro .contenido-principal th {
+    background-color: var(--tv-superficie-secundaria);
+    color: #f1f5f9 !important;
+}
+
+body.tema-oscuro .contenido-principal td {
+    color: #e2e8f0;
+    border-color: var(--tv-borde);
+}
+
+body.tema-oscuro .contenido-principal tr:hover {
+    background-color: #334155;
+}
+
+/* =====================================================
+   PANELES, LISTAS Y ELEMENTOS DE CONFIGURACION
+===================================================== */
+
+body.tema-oscuro .contenido-principal .configuracion-card,
+body.tema-oscuro .contenido-principal .configuracion-item,
+body.tema-oscuro .contenido-principal .ajuste-card,
+body.tema-oscuro .contenido-principal .opcion-card,
+body.tema-oscuro .contenido-principal .preferencia-item,
+body.tema-oscuro .contenido-principal .seguridad-card,
+body.tema-oscuro .contenido-principal .grabacion-card,
+body.tema-oscuro .contenido-principal .transcripcion-item {
+    background-color: var(--tv-superficie) !important;
+    color: var(--tv-texto) !important;
+    border-color: var(--tv-borde) !important;
+}
+
+/* =====================================================
+   MENU LATERAL
+===================================================== */
+
+body.tema-oscuro .sidebar {
+    background: linear-gradient(180deg,#0b1729,#172033);
+    color: #f8fafc;
+}
+
+body.tema-oscuro .sidebar .menu-item {
+    color: #cbd5e1;
+}
+
+body.tema-oscuro .sidebar .menu-item.activo {
+    color: #ffffff;
+}
+
+body.tema-oscuro .sidebar .menu-icono {
+    color: #a5b4c8;
+}
+
+/* =====================================================
+   ENCABEZADO MOVIL
+===================================================== */
+
+body.tema-oscuro .mobile-header {
+    background-color: #172033;
+    color: #ffffff;
+    border-color: var(--tv-borde);
+}
+
+/* =====================================================
+   PREFERENCIAS DE TEMA
+===================================================== */
+
+body.tema-oscuro .tema-opcion label {
+    background-color: var(--tv-superficie-secundaria);
+    border-color: var(--tv-borde);
+    color: var(--tv-texto);
+}
+
+/* =====================================================
+   BORDES Y SEPARADORES
+===================================================== */
+
+body.tema-oscuro .contenido-principal hr,
+body.tema-oscuro .contenido-principal .divider {
+    border-color: var(--tv-borde);
+}
+
+/* =====================================================
+   ENLACES
+===================================================== */
+
+body.tema-oscuro .contenido-principal a:not(.btn):not(.hero-btn) {
+    color: #a5c8ff;
+}
+
+/* =====================================================
+   TRANSICIONES
+===================================================== */
+
+body.tema-oscuro .contenido-principal .card,
+body.tema-oscuro .contenido-principal .panel,
+body.tema-oscuro .contenido-principal .tarjeta {
+    transition: background-color .25s ease,
+                color .25s ease,
+                border-color .25s ease;
+                
+}

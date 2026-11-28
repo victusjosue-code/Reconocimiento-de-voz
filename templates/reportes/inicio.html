@@ -1,0 +1,750 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Reportes | TriageVoz{% endblock %}
+
+{% block estilos %}
+<style>
+.reportes-page {
+    width: 100%;
+    max-width: 1550px;
+    margin: auto;
+    padding: 20px 12px 45px;
+    color: var(--texto-principal, inherit);
+}
+
+.reportes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reportes-header h1 {
+    font-size: 29px;
+    margin: 0 0 7px;
+    font-weight: 800;
+}
+
+.reportes-header p {
+    margin: 0;
+    opacity: .75;
+}
+
+.reportes-fecha {
+    padding: 11px 16px;
+    border-radius: 12px;
+    background: var(--fondo-tarjeta, #f1f5f9);
+    border: 1px solid var(--borde, #dbe2ea);
+    font-size: 13px;
+}
+
+.reportes-seccion {
+    margin: 28px 0 15px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.reportes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 17px;
+}
+
+.reporte-card {
+    background: var(--fondo-tarjeta, #ffffff);
+    border: 1px solid var(--borde, #e2e8f0);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.05);
+    min-width: 0;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.reporte-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(0,0,0,.09);
+}
+
+.reporte-card-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.reporte-card-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.reporte-icono {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--fondo-secundario, #eaf0f8);
+    font-size: 21px;
+}
+
+.reporte-numero {
+    font-size: 31px;
+    font-weight: 850;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    color: var(--texto-principal, #172033);
+}
+
+.reporte-descripcion {
+    font-size: 12px;
+    opacity: .7;
+}
+
+.reporte-panel {
+    background: var(--fondo-tarjeta, #ffffff);
+    border: 1px solid var(--borde, #e2e8f0);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.04);
+    min-width: 0;
+}
+
+.reporte-panel h3 {
+    margin: 0 0 17px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.reporte-datos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+}
+
+.reporte-dato {
+    padding: 15px;
+    background: var(--fondo-secundario, #f1f5f9);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.reporte-dato strong {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.reporte-dato span {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.reporte-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.reporte-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+    font-size: 13px;
+}
+
+.reporte-tabla th,
+.reporte-tabla td {
+    text-align: left;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--borde, #e2e8f0);
+    color: var(--texto-principal, inherit);
+}
+
+.reporte-tabla th {
+    font-weight: 800;
+    opacity: .8;
+    background: var(--fondo-secundario, #f1f5f9);
+}
+
+.reporte-tabla tbody tr:hover {
+    background: var(--fondo-secundario, #f8fafc);
+}
+
+.reporte-vacio {
+    padding: 22px;
+    text-align: center;
+    opacity: .7;
+    font-size: 13px;
+}
+
+.reporte-etiqueta {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--fondo-secundario, #eaf0f8);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.reporte-dos-columnas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+@media(max-width: 750px) {
+    .reporte-dos-columnas {
+        grid-template-columns: 1fr;
+    }
+
+    .reportes-header h1 {
+        font-size: 24px;
+    }
+}
+
+@media(max-width: 480px) {
+    .reportes-page {
+        padding: 15px 8px 30px;
+    }
+
+    .reporte-card {
+        padding: 16px;
+    }
+
+    .reporte-numero {
+        font-size: 27px;
+    }
+}
+
+
+/* =========================================
+   TRIAGEVOZ - COLORES DEL PANEL DE REPORTES
+========================================= */
+
+.reportes-page {
+    --color-pacientes: #2563eb;
+    --color-citas: #0891b2;
+    --color-audios: #7c3aed;
+    --color-textos: #0d9488;
+    --color-triage: #e11d48;
+}
+
+/* Tarjetas principales */
+
+.reportes-grid .reporte-card:nth-child(1) {
+    border-top: 4px solid #2563eb;
+    background: linear-gradient(145deg, #eff6ff, #ffffff);
+}
+
+.reportes-grid .reporte-card:nth-child(2) {
+    border-top: 4px solid #0891b2;
+    background: linear-gradient(145deg, #ecfeff, #ffffff);
+}
+
+.reportes-grid .reporte-card:nth-child(3) {
+    border-top: 4px solid #7c3aed;
+    background: linear-gradient(145deg, #f5f3ff, #ffffff);
+}
+
+.reportes-grid .reporte-card:nth-child(4) {
+    border-top: 4px solid #0d9488;
+    background: linear-gradient(145deg, #f0fdfa, #ffffff);
+}
+
+.reportes-grid .reporte-card:nth-child(5) {
+    border-top: 4px solid #e11d48;
+    background: linear-gradient(145deg, #fff1f2, #ffffff);
+}
+
+/* Números de las estadísticas */
+
+.reportes-grid .reporte-card:nth-child(1) .reporte-numero {
+    color: #2563eb;
+}
+
+.reportes-grid .reporte-card:nth-child(2) .reporte-numero {
+    color: #0891b2;
+}
+
+.reportes-grid .reporte-card:nth-child(3) .reporte-numero {
+    color: #7c3aed;
+}
+
+.reportes-grid .reporte-card:nth-child(4) .reporte-numero {
+    color: #0d9488;
+}
+
+.reportes-grid .reporte-card:nth-child(5) .reporte-numero {
+    color: #e11d48;
+}
+
+/* Iconos */
+
+.reporte-grid .reporte-icono {
+    background: #e0e7ff;
+}
+
+/* Indicadores de citas */
+
+.reporte-dato:nth-child(1) {
+    border-left: 4px solid #d97706;
+}
+
+.reporte-dato:nth-child(2) {
+    border-left: 4px solid #16a34a;
+}
+
+.reporte-dato:nth-child(3) {
+    border-left: 4px solid #dc2626;
+}
+
+.reporte-dato:nth-child(4) {
+    border-left: 4px solid #2563eb;
+}
+
+/* Encabezados */
+
+.reportes-seccion {
+    color: var(--texto-principal, #1e293b);
+    border-left: 4px solid #2563eb;
+    padding-left: 12px;
+}
+
+/* Paneles */
+
+.reporte-panel {
+    border-top: 3px solid #64748b;
+}
+
+/* Botones */
+
+.reporte-panel button[type="submit"] {
+    transition: .2s ease;
+}
+
+.reporte-panel button[type="submit"]:hover {
+    background: #1d4ed8 !important;
+    transform: translateY(-2px);
+}
+
+/* Etiquetas */
+
+.reporte-etiqueta {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Tema oscuro */
+
+body.tema-oscuro .reportes-grid .reporte-card:nth-child(1) {
+    background: linear-gradient(145deg, #172d50, #182333);
+}
+
+body.tema-oscuro .reportes-grid .reporte-card:nth-child(2) {
+    background: linear-gradient(145deg, #123943, #182333);
+}
+
+body.tema-oscuro .reportes-grid .reporte-card:nth-child(3) {
+    background: linear-gradient(145deg, #30204f, #182333);
+}
+
+body.tema-oscuro .reportes-grid .reporte-card:nth-child(4) {
+    background: linear-gradient(145deg, #123d39, #182333);
+}
+
+body.tema-oscuro .reportes-grid .reporte-card:nth-child(5) {
+    background: linear-gradient(145deg, #4a202d, #182333);
+}
+
+body.tema-oscuro .reporte-dato {
+    background: #263449;
+    color: #f1f5f9;
+}
+
+body.tema-oscuro .reporte-etiqueta {
+    background: #263f66;
+    color: #bfdbfe;
+}
+
+body.tema-oscuro .reporte-panel {
+    background: var(--fondo-tarjeta, #182333);
+}
+
+body.tema-oscuro .reporte-tabla th {
+    background: #263449;
+}
+
+/* Adaptación móvil */
+
+@media(max-width: 600px) {
+    .reportes-grid .reporte-card {
+        border-radius: 13px;
+    }
+
+    .reportes-seccion {
+        font-size: 17px;
+    }
+}
+
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="reportes-page">
+
+    <div class="reportes-header">
+        <div>
+            <h1>Centro de reportes</h1>
+            <p>Estadísticas y actividad del sistema TriageVoz.</p>
+        </div>
+
+        <div class="reportes-fecha">
+            📅 {{ fecha_actual|date:"d/m/Y - h:i A" }}
+        </div>
+    </div> 
+<div class="reporte-panel" style="margin-bottom: 22px;">
+
+    <h3>🔎 Filtrar reportes por fecha</h3>
+
+    <form method="GET" action="{% url 'reportes_inicio' %}"
+          style="display:flex; flex-wrap:wrap; gap:15px; align-items:end;">
+
+        <div style="flex:1; min-width:180px;">
+            <label for="fecha_inicio"
+                   style="display:block; margin-bottom:7px; font-weight:700;">
+                Fecha inicial
+            </label>
+
+            <input
+                type="date"
+                id="fecha_inicio"
+                name="fecha_inicio"
+                value="{{ fecha_inicio }}"
+                style="width:100%; padding:11px; border:1px solid var(--borde, #ccc); border-radius:9px; background:var(--fondo-secundario, #fff); color:var(--texto-principal, #222);"
+            >
+        </div>
+
+        <div style="flex:1; min-width:180px;">
+            <label for="fecha_fin"
+                   style="display:block; margin-bottom:7px; font-weight:700;">
+                Fecha final
+            </label>
+
+            <input
+                type="date"
+                id="fecha_fin"
+                name="fecha_fin"
+                value="{{ fecha_fin }}"
+                style="width:100%; padding:11px; border:1px solid var(--borde, #ccc); border-radius:9px; background:var(--fondo-secundario, #fff); color:var(--texto-principal, #222);"
+            >
+        </div>
+
+        <button
+            type="submit"
+            style="padding:12px 22px; border:0; border-radius:9px; background:#2563eb; color:white; font-weight:700; cursor:pointer;"
+        >
+            🔍 Aplicar filtros
+        </button>
+
+        <a
+            href="{% url 'reportes_inicio' %}"
+            style="padding:12px 22px; border-radius:9px; background:var(--fondo-secundario, #e5e7eb); color:var(--texto-principal, #222); text-decoration:none; font-weight:700;"
+        >
+            Limpiar
+        </a>
+
+    </form>
+
+</div>
+
+
+    <h2 class="reportes-seccion">Resumen general</h2>
+
+    <div class="reportes-grid">
+
+        <div class="reporte-card">
+            <div class="reporte-card-superior">
+                <span class="reporte-card-titulo">Pacientes registrados</span>
+                <span class="reporte-icono">👥</span>
+            </div>
+            <div class="reporte-numero">{{ total_pacientes }}</div>
+            <div class="reporte-descripcion">Total de pacientes</div>
+        </div>
+
+        <div class="reporte-card">
+            <div class="reporte-card-superior">
+                <span class="reporte-card-titulo">Solicitudes de citas</span>
+                <span class="reporte-icono">📅</span>
+            </div>
+            <div class="reporte-numero">{{ total_citas }}</div>
+            <div class="reporte-descripcion">Total de solicitudes</div>
+        </div>
+
+        <div class="reporte-card">
+            <div class="reporte-card-superior">
+                <span class="reporte-card-titulo">Grabaciones</span>
+                <span class="reporte-icono">🎙️</span>
+            </div>
+            <div class="reporte-numero">{{ total_grabaciones }}</div>
+            <div class="reporte-descripcion">Audios registrados</div>
+        </div>
+
+        <div class="reporte-card">
+            <div class="reporte-card-superior">
+                <span class="reporte-card-titulo">Transcripciones</span>
+                <span class="reporte-icono">📝</span>
+            </div>
+            <div class="reporte-numero">{{ total_transcripciones }}</div>
+            <div class="reporte-descripcion">Total de transcripciones</div>
+        </div>
+
+        <div class="reporte-card">
+            <div class="reporte-card-superior">
+                <span class="reporte-card-titulo">Clasificaciones Triage</span>
+                <span class="reporte-icono">🏥</span>
+            </div>
+            <div class="reporte-numero">{{ total_triages }}</div>
+            <div class="reporte-descripcion">Clasificaciones realizadas</div>
+        </div>
+
+    </div>
+
+    <h2 class="reportes-seccion">Estado de las citas</h2>
+
+    <div class="reporte-panel">
+        <div class="reporte-datos">
+
+            <div class="reporte-dato">
+                <strong>{{ citas_pendientes }}</strong>
+                <span>⏳ Citas pendientes</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ citas_confirmadas }}</strong>
+                <span>✅ Citas confirmadas</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ citas_rechazadas }}</strong>
+                <span>❌ Citas rechazadas</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ citas_cambio_horario }}</strong>
+                <span>🔄 Cambios de horario</span>
+            </div>
+
+        </div>
+    </div>
+
+    <h2 class="reportes-seccion">Estado de las transcripciones</h2>
+
+    <div class="reporte-panel">
+        <div class="reporte-datos">
+
+            <div class="reporte-dato">
+                <strong>{{ transcripciones_completadas }}</strong>
+                <span>✅ Completadas</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ transcripciones_pendientes }}</strong>
+                <span>⏳ Pendientes</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ transcripciones_error }}</strong>
+                <span>⚠️ Con errores</span>
+            </div>
+
+        </div>
+    </div>
+
+    <h2 class="reportes-seccion">Clasificaciones de Triage</h2>
+
+    <div class="reporte-panel">
+        <div class="reporte-datos">
+
+            <div class="reporte-dato">
+                <strong>{{ triage_urgente }}</strong>
+                <span>🔴 Prioridad urgente</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ triage_alta }}</strong>
+                <span>🟠 Prioridad alta</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ triage_media }}</strong>
+                <span>🟡 Prioridad media</span>
+            </div>
+
+            <div class="reporte-dato">
+                <strong>{{ triage_baja }}</strong>
+                <span>🟢 Prioridad baja</span>
+            </div>
+
+        </div>
+    </div>
+
+    <h2 class="reportes-seccion">Actividad y duración</h2>
+
+    <div class="reporte-panel">
+        <div class="reporte-datos">
+            <div class="reporte-dato">
+                <strong>{{ duracion_total }}</strong>
+                <span>Segundos acumulados de grabaciones</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="reportes-seccion">Registros recientes</h2>
+
+    <div class="reporte-dos-columnas">
+
+        <div class="reporte-panel">
+            <h3>👥 Pacientes recientes</h3>
+
+            <div class="reporte-tabla-contenedor">
+                <table class="reporte-tabla">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Edad</th>
+                            <th>Registro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for paciente in pacientes_recientes %}
+                        <tr>
+                            <td>{{ paciente.nombre_completo }}</td>
+                            <td>{{ paciente.edad }}</td>
+                            <td>{{ paciente.fecha_registro|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="reporte-vacio">
+                                No hay pacientes registrados.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="reporte-panel">
+            <h3>📅 Citas recientes</h3>
+
+            <div class="reporte-tabla-contenedor">
+                <table class="reporte-tabla">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cita in citas_recientes %}
+                        <tr>
+                            <td>{{ cita.usuario.username }}</td>
+                            <td>
+                                <span class="reporte-etiqueta">
+                                    {{ cita.estado }}
+                                </span>
+                            </td>
+                            <td>{{ cita.fecha_creacion|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="reporte-vacio">
+                                No hay citas registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="reporte-panel">
+            <h3>🎙️ Grabaciones recientes</h3>
+
+            <div class="reporte-tabla-contenedor">
+                <table class="reporte-tabla">
+                    <thead>
+                        <tr>
+                            <th>Grabación</th>
+                            <th>Paciente</th>
+                            <th>Duración</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for grabacion in grabaciones_recientes %}
+                        <tr>
+                            <td>{{ grabacion.nombre }}</td>
+                            <td>{{ grabacion.paciente.nombre_completo }}</td>
+                            <td>{{ grabacion.duracion }} s</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="reporte-vacio">
+                                No hay grabaciones registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="reporte-panel">
+            <h3>🏥 Triage recientes</h3>
+
+            <div class="reporte-tabla-contenedor">
+                <table class="reporte-tabla">
+                    <thead>
+                        <tr>
+                            <th>Clasificación</th>
+                            <th>Paciente</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for triage in triages_recientes %}
+                        <tr>
+                            <td>
+                                <span class="reporte-etiqueta">
+                                    {{ triage.get_nivel_prioridad_display }}
+                                </span>
+                            </td>
+                            <td>
+                                {{ triage.transcripcion.audio.paciente.nombre_completo }}
+                            </td>
+                            <td>{{ triage.fecha_clasificacion|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="3" class="reporte-vacio">
+                                No hay clasificaciones registradas.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

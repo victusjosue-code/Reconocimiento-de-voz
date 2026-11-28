@@ -1,0 +1,1346 @@
+/* ==========================================================
+   TRIAGEVOZ
+   MÓDULO DE TRANSCRIPCIONES
+   DISEÑO PROFESIONAL
+   ========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================== */
+
+.transcripciones-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 35px 40px 60px;
+
+    color: #172b4d;
+
+    animation: entradaPagina 0.6s ease;
+}
+
+@keyframes entradaPagina {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.transcripciones-hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 210px;
+
+    margin-bottom: 32px;
+    padding: 35px 40px;
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #071a33 0%,
+            #10375d 55%,
+            #087f96 100%
+        );
+
+    color: white;
+
+    box-shadow:
+        0 18px 45px rgba(8, 47, 73, 0.18);
+}
+
+.transcripciones-hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 280px;
+    height: 280px;
+
+    right: -90px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.transcripciones-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: 180px;
+    bottom: -130px;
+
+    border-radius: 50%;
+
+    background: rgba(38, 211, 255, 0.08);
+}
+
+.hero-contenido {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+
+    max-width: 900px;
+}
+
+.hero-icono {
+    width: 75px;
+    height: 75px;
+
+    min-width: 75px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.13);
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    font-size: 31px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.12);
+
+    animation: flotacion 3s ease-in-out infinite;
+}
+
+@keyframes flotacion {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.hero-texto {
+    min-width: 0;
+}
+
+.hero-etiqueta {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #76e9ff;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.hero-texto h1 {
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(34px, 5vw, 52px);
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    overflow-wrap: break-word;
+}
+
+.hero-texto p {
+    margin: 12px 0 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    overflow-wrap: break-word;
+}
+
+
+/* ==========================================================
+   MENSAJES
+   ========================================================== */
+
+.transcripciones-page .messages {
+    width: 100%;
+
+    margin: 0 0 25px;
+
+    padding: 0;
+
+    list-style: none;
+}
+
+.transcripciones-page .messages li {
+    width: 100%;
+
+    padding: 16px 20px;
+
+    margin-bottom: 10px;
+
+    border-radius: 14px;
+
+    background: white;
+
+    box-shadow:
+        0 8px 25px rgba(15, 49, 80, 0.07);
+
+    overflow-wrap: break-word;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================================
+   GRID DE TRANSCRIPCIONES
+   ========================================================== */
+
+.transcripciones-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(420px, 1fr));
+
+    gap: 28px;
+
+    width: 100%;
+}
+
+
+/* ==========================================================
+   TARJETA
+   ========================================================== */
+
+.transcripcion-card {
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e3ebf3;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 35px rgba(15, 49, 80, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    animation: aparecerTarjeta 0.6s ease both;
+}
+
+.transcripcion-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b9dbe5;
+
+    box-shadow:
+        0 18px 45px rgba(15, 49, 80, 0.14);
+}
+
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   CABECERA DE TARJETA
+   ========================================================== */
+
+.transcripcion-header {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 18px;
+
+    padding: 22px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f7fbff,
+            #eef8fa
+        );
+
+    border-bottom: 1px solid #e5edf4;
+}
+
+.transcripcion-titulo {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.transcripcion-icono {
+    width: 50px;
+    height: 50px;
+
+    min-width: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087e91,
+            #18a6bf
+        );
+
+    color: white;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 8px 20px rgba(8, 126, 145, 0.22);
+}
+
+.transcripcion-titulo > div {
+    min-width: 0;
+}
+
+.transcripcion-titulo h2 {
+    margin: 0;
+
+    color: #132a48;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.3;
+
+    overflow-wrap: break-word;
+
+    word-break: break-word;
+}
+
+.transcripcion-titulo span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #8492a6;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+}
+
+
+/* ==========================================================
+   ESTADOS
+   ========================================================== */
+
+.estado {
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+.estado-completada {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.estado-pendiente {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.estado-procesando {
+    color: #1d4ed8;
+    background: #dbeafe;
+}
+
+.estado-error {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+
+/* ==========================================================
+   INFORMACIÓN
+   ========================================================== */
+
+.transcripcion-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    padding: 22px 24px;
+
+    background: #ffffff;
+}
+
+.info-item {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 11px;
+
+    padding: 13px;
+
+    border: 1px solid #e8eef4;
+
+    border-radius: 13px;
+
+    background: #fbfdff;
+
+    overflow: hidden;
+
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.info-item:hover {
+    border-color: #c9e2e9;
+
+    transform: translateY(-2px);
+}
+
+.info-icono {
+    width: 31px;
+    height: 31px;
+
+    min-width: 31px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #eaf7fa;
+
+    color: #087e91;
+
+    font-size: 13px;
+}
+
+.info-item > div {
+    min-width: 0;
+
+    flex: 1;
+}
+
+.info-item strong {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #6f8097;
+
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+.info-item span {
+    display: block;
+
+    color: #1c3554;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================================
+   SECCIÓN TRANSCRIPCIÓN
+   ========================================================== */
+
+.texto-seccion {
+    width: 100%;
+
+    padding: 0 24px 22px;
+}
+
+.texto-seccion-titulo {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 11px;
+}
+
+.texto-seccion-titulo span:first-child {
+    color: #183451;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================================
+   CAJA DEL TEXTO
+   ========================================================== */
+
+.texto-contenido {
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 140px;
+    max-height: 360px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 20px;
+
+    border: 1px solid #dfe8ef;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f9fcfe 0%,
+            #f4f9fb 100%
+        );
+
+    color: #334155;
+
+    font-size: 14px;
+
+    line-height: 1.85;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+
+    box-shadow:
+        inset 0 1px 3px rgba(15, 49, 80, 0.03);
+}
+
+.texto-contenido::-webkit-scrollbar {
+    width: 7px;
+}
+
+.texto-contenido::-webkit-scrollbar-track {
+    background: #edf3f6;
+
+    border-radius: 10px;
+}
+
+.texto-contenido::-webkit-scrollbar-thumb {
+    background: #a8cdd5;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   BOTÓN COPIAR
+   ========================================================== */
+
+.btn-copiar {
+    flex-shrink: 0;
+
+    border: 1px solid #d7e8ed;
+
+    padding: 8px 12px;
+
+    border-radius: 9px;
+
+    background: #f1fafc;
+
+    color: #087e91;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition:
+        all 0.2s ease;
+}
+
+.btn-copiar:hover {
+    background: #087e91;
+
+    color: white;
+
+    border-color: #087e91;
+
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   EDITOR
+   ========================================================== */
+
+.editor-transcripcion {
+    display: none;
+
+    width: 100%;
+
+    padding: 20px 24px;
+
+    border-top: 1px solid #e4edf3;
+
+    background: #f7fbfd;
+}
+
+.editor-transcripcion.activo {
+    display: block;
+
+    animation: abrirEditor 0.3s ease;
+}
+
+@keyframes abrirEditor {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.textarea-transcripcion {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 230px;
+
+    padding: 17px;
+
+    resize: vertical;
+
+    border: 1px solid #cbd9e4;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background: white;
+
+    color: #1e293b;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.textarea-transcripcion:focus {
+    border-color: #159db8;
+
+    box-shadow:
+        0 0 0 4px rgba(21, 157, 184, 0.10);
+}
+
+.btn-guardar {
+    margin-top: 12px;
+
+    padding: 11px 19px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087e91,
+            #159db8
+        );
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 18px rgba(8, 126, 145, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-guardar:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(8, 126, 145, 0.28);
+}
+
+
+/* ==========================================================
+   BOTONES DE ACCIONES
+   ========================================================== */
+
+.acciones-transcripcion {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 20px 24px 24px;
+
+    border-top: 1px solid #edf2f6;
+
+    background: #ffffff;
+}
+
+.acciones-transcripcion form {
+    margin: 0;
+    padding: 0;
+}
+
+.btn-accion {
+    min-height: 42px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    font-family: inherit;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.btn-accion:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(15, 49, 80, 0.10);
+}
+
+.btn-icono {
+    width: 23px;
+    height: 23px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    font-weight: 900;
+}
+
+
+/* ----------------------------------------------------------
+   EDITAR
+   ---------------------------------------------------------- */
+
+.btn-editar {
+    color: #2456a6;
+
+    background: #edf4ff;
+
+    border-color: #dbe8fb;
+}
+
+.btn-editar .btn-icono {
+    background: #dbe8ff;
+
+    color: #2456a6;
+}
+
+.btn-editar:hover {
+    background: #e1edff;
+}
+
+
+/* ----------------------------------------------------------
+   RETRANSCRIBIR
+   ---------------------------------------------------------- */
+
+.btn-retranscribir {
+    color: #9a5a08;
+
+    background: #fff6e8;
+
+    border-color: #f9e8c8;
+}
+
+.btn-retranscribir .btn-icono {
+    background: #ffe8bc;
+
+    color: #9a5a08;
+}
+
+.btn-retranscribir:hover {
+    background: #ffefda;
+}
+
+
+/* ----------------------------------------------------------
+   TXT
+   ---------------------------------------------------------- */
+
+.btn-txt {
+    color: #19703d;
+
+    background: #edf9f1;
+
+    border-color: #d9efdf;
+}
+
+.btn-txt .btn-icono {
+    background: #d9f2e2;
+
+    color: #19703d;
+}
+
+.btn-txt:hover {
+    background: #e2f6e9;
+}
+
+
+/* ----------------------------------------------------------
+   PDF
+   ---------------------------------------------------------- */
+
+.btn-pdf {
+    color: #a82d2d;
+
+    background: #fff0f0;
+
+    border-color: #f3dada;
+}
+
+.btn-pdf .btn-icono {
+    background: #f8dada;
+
+    color: #a82d2d;
+}
+
+.btn-pdf:hover {
+    background: #ffe6e6;
+}
+
+
+/* ----------------------------------------------------------
+   GENERAR
+   ---------------------------------------------------------- */
+
+.btn-generar {
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #087e91,
+            #159db8
+        );
+
+    border-color: transparent;
+
+    box-shadow:
+        0 7px 18px rgba(8, 126, 145, 0.20);
+}
+
+.btn-generar .btn-icono {
+    background: rgba(255, 255, 255, 0.18);
+
+    color: white;
+}
+
+
+/* ----------------------------------------------------------
+   REINTENTAR
+   ---------------------------------------------------------- */
+
+.btn-reintentar {
+    color: #991b1b;
+
+    background: #fff0f0;
+
+    border-color: #f3dada;
+}
+
+.btn-reintentar .btn-icono {
+    background: #f8dada;
+
+    color: #991b1b;
+}
+
+
+/* ==========================================================
+   ESTADO PROCESANDO
+   ========================================================== */
+
+.estado-contenido {
+    width: 100%;
+
+    padding: 35px 24px;
+
+    text-align: center;
+
+    color: #708198;
+}
+
+.spinner-transcripcion {
+    width: 38px;
+    height: 38px;
+
+    margin: 0 auto 15px;
+
+    border: 4px solid #dceef3;
+
+    border-top-color: #087e91;
+
+    border-radius: 50%;
+
+    animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================
+   MENSAJE DE ERROR
+   ========================================================== */
+
+.mensaje-error {
+    width: calc(100% - 48px);
+
+    margin: 20px 24px;
+
+    padding: 15px 17px;
+
+    border: 1px solid #fecdd3;
+
+    border-radius: 12px;
+
+    background: #fff5f6;
+
+    color: #9f1239;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================================
+   PIE DE TARJETA
+   ========================================================== */
+
+.transcripcion-footer {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 13px 24px;
+
+    border-top: 1px solid #edf2f6;
+
+    background: #fbfdff;
+
+    color: #8492a6;
+
+    font-size: 10px;
+
+    overflow-wrap: anywhere;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================================
+   SIN TRANSCRIPCIONES
+   ========================================================== */
+
+.sin-transcripciones {
+    width: 100%;
+
+    padding: 70px 30px;
+
+    text-align: center;
+
+    border: 1px dashed #cbd8e5;
+
+    border-radius: 22px;
+
+    background: white;
+
+    box-shadow:
+        0 10px 30px rgba(15, 49, 80, 0.06);
+}
+
+.sin-transcripciones .icono {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: #eaf7fa;
+
+    color: #087e91;
+
+    font-size: 28px;
+}
+
+.sin-transcripciones h2 {
+    margin: 0 0 8px;
+
+    color: #172b4d;
+
+    font-size: 21px;
+}
+
+.sin-transcripciones p {
+    margin: 0;
+
+    color: #8190a5;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   RESPONSIVE - TABLET
+   ========================================================== */
+
+@media (max-width: 1050px) {
+
+    .transcripciones-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE - MÓVIL
+   ========================================================== */
+
+@media (max-width: 767px) {
+
+    .transcripciones-page {
+        padding: 22px 15px 40px;
+    }
+
+    .transcripciones-hero {
+        padding: 28px 22px;
+
+        border-radius: 19px;
+    }
+
+    .hero-contenido {
+        align-items: flex-start;
+
+        gap: 16px;
+    }
+
+    .hero-icono {
+        width: 58px;
+        height: 58px;
+
+        min-width: 58px;
+
+        font-size: 24px;
+    }
+
+    .hero-texto h1 {
+        font-size: 32px;
+    }
+
+    .hero-texto p {
+        font-size: 13px;
+    }
+
+    .transcripcion-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .transcripcion-info {
+        grid-template-columns: 1fr;
+
+        padding: 18px;
+    }
+
+    .texto-seccion {
+        padding: 0 18px 18px;
+    }
+
+    .acciones-transcripcion {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 18px;
+    }
+
+    .acciones-transcripcion form {
+        width: 100%;
+    }
+
+    .btn-accion {
+        width: 100%;
+    }
+
+    .editor-transcripcion {
+        padding: 18px;
+    }
+
+    .transcripcion-footer {
+        padding: 12px 18px;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+
+
+/* ==========================================================
+   IMPRESIÓN / PDF
+   ========================================================== */
+
+@media print {
+
+    .sidebar,
+    .mobile-header,
+    .sidebar-overlay,
+    .acciones-transcripcion,
+    .editor-transcripcion {
+        display: none !important;
+    }
+
+    .contenido-principal {
+        width: 100% !important;
+
+        margin: 0 !important;
+    }
+
+    .transcripciones-page {
+        max-width: none;
+
+        padding: 0;
+    }
+
+    .transcripciones-hero {
+        box-shadow: none;
+    }
+
+    .transcripcion-card {
+        box-shadow: none;
+
+        break-inside: avoid;
+    }
+
+    .texto-contenido {
+        max-height: none;
+
+        overflow: visible;
+    }
+
+}
+/* ==========================================================
+   AJUSTE DEL TEXTO DESCRIPTIVO DEL HERO
+   ========================================================== */
+
+@media (min-width: 768px) {
+
+    .hero-contenido {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-texto {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .hero-texto p {
+        white-space: nowrap;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .hero-texto p {
+        white-space: normal;
+    }
+
+}

@@ -1,0 +1,917 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Transcripciones | TriageVoz{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/inteligencia.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="transcripciones-page">
+
+    <!-- ENCABEZADO -->
+
+    <section class="transcripciones-hero">
+
+        <div class="hero-contenido">
+
+            <div class="hero-icono">
+                <span>AI</span>
+            </div>
+
+            <div class="hero-texto">
+
+                <span class="hero-etiqueta">
+                    INTELIGENCIA ARTIFICIAL
+                </span>
+
+                <h1>
+                    Transcripciones
+                </h1>
+
+                <p>
+                    Convierte tus grabaciones de voz en texto
+                    utilizando inteligencia artificial.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="hero-decoracion">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- MENSAJES -->
+
+    {% if messages %}
+
+    <div class="mensajes-container">
+
+        {% for message in messages %}
+
+        <div class="mensaje mensaje-{{ message.tags }}">
+
+            <span class="mensaje-icono">
+
+                {% if message.tags == 'success' %}
+                    ✓
+                {% elif message.tags == 'error' %}
+                    !
+                {% else %}
+                    i
+                {% endif %}
+
+            </span>
+
+            <span>
+                {{ message }}
+            </span>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- LISTADO -->
+
+    <section class="transcripciones-contenido">
+
+        {% if transcripciones %}
+
+        <div class="transcripciones-grid">
+
+            {% for transcripcion in transcripciones %}
+
+            <article class="transcripcion-card">
+
+                <!-- CABECERA -->
+
+                <div class="transcripcion-header">
+
+                    <div class="transcripcion-titulo">
+
+                        <div class="transcripcion-icono">
+                            🎙
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                {{ transcripcion.audio.nombre }}
+                            </h2>
+
+                            <span class="transcripcion-id">
+                                Transcripción #{{ transcripcion.id }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ESTADO -->
+
+                    <div class="transcripcion-estado">
+
+                        {% if transcripcion.estado == 'completada' %}
+
+                        <span class="estado estado-completada">
+                            <span class="estado-punto"></span>
+                            Completada
+                        </span>
+
+                        {% elif transcripcion.estado == 'procesando' %}
+
+                        <span class="estado estado-procesando">
+                            <span class="estado-punto"></span>
+                            Procesando
+                        </span>
+
+                        {% elif transcripcion.estado == 'error' %}
+
+                        <span class="estado estado-error">
+                            <span class="estado-punto"></span>
+                            Error
+                        </span>
+
+                        {% else %}
+
+                        <span class="estado estado-pendiente">
+                            <span class="estado-punto"></span>
+                            Pendiente
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMACIÓN -->
+
+                <div class="transcripcion-info">
+
+                    <div class="info-item">
+
+                        <span class="info-icono">
+                            👤
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Paciente
+                            </span>
+
+                            <span class="info-valor">
+
+                                {% if transcripcion.audio.paciente %}
+                                    {{ transcripcion.audio.paciente }}
+                                {% else %}
+                                    Sin paciente
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icono">
+                            📅
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Fecha
+                            </span>
+
+                            <span class="info-valor">
+                                {{ transcripcion.fecha_creacion|date:"d/m/Y H:i" }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icono">
+                            🌐
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Idioma
+                            </span>
+
+                            <span class="info-valor">
+                                {{ transcripcion.idioma|upper }}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-icono">
+                            ⚡
+                        </span>
+
+                        <div>
+
+                            <span class="info-label">
+                                Procesamiento
+                            </span>
+
+                            <span class="info-valor">
+
+                                {% if transcripcion.duracion_procesamiento %}
+                                    {{ transcripcion.duracion_procesamiento }} s
+                                {% else %}
+                                    —
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTENIDO -->
+
+                <div class="transcripcion-contenido">
+
+                    {% if transcripcion.estado == 'completada' %}
+
+                    <!-- TEXTO -->
+
+                    <div class="texto-seccion">
+
+                        <div class="texto-seccion-header">
+
+                            <div>
+
+                                <span class="texto-etiqueta">
+                                    TRANSCRIPCIÓN
+                                </span>
+
+                                <h3>
+                                    Texto generado
+                                </h3>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-copiar"
+                                onclick="copiarTexto(this)"
+                            >
+                                
+                            </button>
+
+                        </div>
+
+
+                        <div class="texto-contenido">
+                            {{ transcripcion.texto|linebreaksbr }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCIONES -->
+
+                   <div class="acciones-transcripcion">
+
+    {% if transcripcion.estado == 'completada' %}
+
+        <button
+            type="button"
+            class="btn-accion btn-editar"
+            onclick="abrirEditor({{ transcripcion.id }})"
+            title="Editar o corregir la transcripción"
+        >
+            <span class="btn-icono">✎</span>
+            <span>Editar</span>
+        </button>
+
+        <form
+            method="post"
+            action="{% url 'generar_transcripcion' transcripcion.audio.id %}"
+            style="display: inline;"
+            onsubmit="return confirmarRetranscripcion();"
+        >
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn-accion btn-retranscribir"
+                title="Volver a transcribir el audio"
+            >
+                <span class="btn-icono">↻</span>
+                <span>Retranscribir</span>
+            </button>
+
+        </form>
+
+        <button
+            type="button"
+            class="btn-accion btn-txt"
+            onclick="descargarTXT({{ transcripcion.id }})"
+            title="Descargar transcripción en formato TXT"
+        >
+            <span class="btn-icono">↓</span>
+            <span>TXT</span>
+        </button>
+
+        <button
+            type="button"
+            class="btn-accion btn-pdf"
+            onclick="descargarPDF({{ transcripcion.id }})"
+            title="Generar PDF de la transcripción"
+        >
+            <span class="btn-icono">▣</span>
+            <span>PDF</span>
+        </button>
+
+    {% elif transcripcion.estado == 'pendiente' %}
+
+        <form
+            method="post"
+            action="{% url 'generar_transcripcion' transcripcion.audio.id %}"
+        >
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn-accion btn-generar"
+                title="Generar la transcripción"
+            >
+                <span class="btn-icono">▶</span>
+                <span>Generar transcripción</span>
+            </button>
+
+        </form>
+
+    {% elif transcripcion.estado == 'error' %}
+
+        <form
+            method="post"
+            action="{% url 'generar_transcripcion' transcripcion.audio.id %}"
+        >
+            {% csrf_token %}
+
+            <button
+                type="submit"
+                class="btn-accion btn-reintentar"
+                title="Intentar nuevamente la transcripción"
+            >
+                <span class="btn-icono">↻</span>
+                <span>Reintentar</span>
+            </button>
+
+        </form>
+
+    {% elif transcripcion.estado == 'procesando' %}
+
+        <span class="btn-accion btn-generar">
+            <span class="btn-icono">◌</span>
+            <span>Procesando...</span>
+        </span>
+
+    {% endif %}
+
+</div>
+
+
+                    <!-- EDITOR -->
+
+                    <div
+                        id="editor-{{ transcripcion.id }}"
+                        class="editor-transcripcion"
+                        style="display: none;"
+                    >
+
+                        <div class="editor-header">
+
+                            <div>
+
+                                <span class="editor-etiqueta">
+                                    EDITAR TRANSCRIPCIÓN
+                                </span>
+
+                                <h3>
+                                    Corregir texto
+                                </h3>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-cerrar-editor"
+                                onclick="cerrarEditor({{ transcripcion.id }})"
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'guardar_transcripcion' transcripcion.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <textarea
+                                id="textarea-{{ transcripcion.id }}"
+                                name="texto"
+                                class="textarea-transcripcion"
+                                rows="12"
+                                required
+                            >{{ transcripcion.texto }}</textarea>
+
+
+                            <div class="editor-acciones">
+
+                                <button
+                                    type="button"
+                                    class="btn-cancelar"
+                                    onclick="cerrarEditor({{ transcripcion.id }})"
+                                >
+                                    Cancelar
+                                </button>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn-guardar"
+                                >
+                                    💾 Guardar cambios
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    {% elif transcripcion.estado == 'pendiente' %}
+
+                    <!-- PENDIENTE -->
+
+                    <div class="estado-contenido estado-pendiente-contenido">
+
+                        <div class="estado-grande-icono">
+                            🎙
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Audio listo para transcribir
+                            </h3>
+
+                            <p>
+                                Inicia el procesamiento para convertir
+                                el audio en texto.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'generar_transcripcion' transcripcion.audio.id %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn-accion btn-generar"
+                        >
+                            ✨ Generar transcripción
+                        </button>
+
+                    </form>
+
+
+                    {% elif transcripcion.estado == 'procesando' %}
+
+                    <!-- PROCESANDO -->
+
+                    <div class="estado-contenido estado-procesando-contenido">
+
+                        <div class="spinner-transcripcion"></div>
+
+                        <div>
+
+                            <h3>
+                                Procesando audio...
+                            </h3>
+
+                            <p>
+                                TriageVoz está convirtiendo tu audio
+                                en texto.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    {% elif transcripcion.estado == 'error' %}
+
+                    <!-- ERROR -->
+
+                    <div class="estado-contenido estado-error-contenido">
+
+                        <div class="estado-grande-icono">
+                            ⚠️
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                No se pudo completar la transcripción
+                            </h3>
+
+                            <p>
+                                {{ transcripcion.mensaje_error }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{% url 'generar_transcripcion' transcripcion.audio.id %}"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="btn-accion btn-reintentar"
+                        >
+                            🔄 Intentar nuevamente
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PIE -->
+
+                <div class="transcripcion-footer">
+
+                    <span>
+                        🎧 {{ transcripcion.audio.nombre }}
+                    </span>
+
+                    <span>
+                        TriageVoz · Reconocimiento de voz
+                    </span>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+
+        {% else %}
+
+        <!-- SIN TRANSCRIPCIONES -->
+
+        <div class="sin-transcripciones">
+
+            <div class="sin-transcripciones-icono">
+                🎙
+            </div>
+
+            <h2>
+                No hay transcripciones todavía
+            </h2>
+
+            <p>
+                Cuando realices una grabación de audio,
+                podrás generar su transcripción desde aquí.
+            </p>
+
+            <a
+                href="{% url 'grabar_audio' %}"
+                class="btn-ir-audio"
+            >
+                🎙 Ir a grabación de audio
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function abrirEditor(id) {
+
+    var editor = document.getElementById(
+        'editor-' + id
+    );
+
+    if (!editor) {
+        return;
+    }
+
+    editor.style.display = 'block';
+
+    var textarea = document.getElementById(
+        'textarea-' + id
+    );
+
+    if (textarea) {
+        textarea.focus();
+    }
+
+    editor.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+    });
+}
+
+
+function cerrarEditor(id) {
+
+    var editor = document.getElementById(
+        'editor-' + id
+    );
+
+    if (!editor) {
+        return;
+    }
+
+    editor.style.display = 'none';
+}
+
+
+function copiarTexto(boton) {
+
+    var tarjeta = boton.closest(
+        '.transcripcion-card'
+    );
+
+    if (!tarjeta) {
+        return;
+    }
+
+    var textoElemento =
+        tarjeta.querySelector(
+            '.texto-contenido'
+        );
+
+    if (!textoElemento) {
+        return;
+    }
+
+    var texto =
+        textoElemento.innerText.trim();
+
+    if (!texto) {
+        alert('No hay texto para copiar.');
+        return;
+    }
+
+    navigator.clipboard.writeText(texto)
+        .then(function () {
+
+            var textoAnterior =
+                boton.innerHTML;
+
+            boton.innerHTML =
+                '✓ ¡Texto copiado!';
+
+            setTimeout(function () {
+
+                boton.innerHTML =
+                    textoAnterior;
+
+            }, 2000);
+
+        })
+        .catch(function () {
+
+            var area =
+                document.createElement('textarea');
+
+            area.value = texto;
+
+            document.body.appendChild(area);
+
+            area.select();
+
+            document.execCommand('copy');
+
+            document.body.removeChild(area);
+
+            boton.innerHTML =
+                '✓ ¡Texto copiado!';
+
+            setTimeout(function () {
+
+                boton.innerHTML =
+                    '📋 Copiar';
+
+            }, 2000);
+
+        });
+}
+
+
+function confirmarRetranscripcion() {
+
+    return confirm(
+        '¿Deseas volver a transcribir este audio?'
+    );
+}
+
+
+function descargarTXT(id) {
+
+    var tarjeta = document.querySelector(
+        '.transcripcion-card'
+    );
+
+    if (!tarjeta) {
+        return;
+    }
+
+    var textoElemento =
+        tarjeta.querySelector(
+            '.texto-contenido'
+        );
+
+    if (!textoElemento) {
+        return;
+    }
+
+    var texto =
+        textoElemento.innerText.trim();
+
+    if (!texto) {
+        alert('No hay texto para descargar.');
+        return;
+    }
+
+    var contenido =
+        'TRIAGEVOZ\n\n' +
+        'TRANSCRIPCIÓN\n\n' +
+        texto;
+
+    var archivo =
+        new Blob(
+            [contenido],
+            {
+                type: 'text/plain;charset=utf-8'
+            }
+        );
+
+    var url =
+        URL.createObjectURL(archivo);
+
+    var enlace =
+        document.createElement('a');
+
+    enlace.href = url;
+    enlace.download = 'transcripcion.txt';
+
+    document.body.appendChild(enlace);
+
+    enlace.click();
+
+    document.body.removeChild(enlace);
+
+    URL.revokeObjectURL(url);
+}
+
+
+function imprimirPDF(id) {
+
+    var tarjeta = document.querySelector(
+        '.transcripcion-card'
+    );
+
+    if (!tarjeta) {
+        return;
+    }
+
+    var textoElemento =
+        tarjeta.querySelector(
+            '.texto-contenido'
+        );
+
+    if (!textoElemento) {
+        return;
+    }
+
+    var texto =
+        textoElemento.innerText.trim();
+
+    if (!texto) {
+        alert('No hay texto para imprimir.');
+        return;
+    }
+
+    var ventana =
+        window.open('', '_blank');
+
+    if (!ventana) {
+        alert(
+            'El navegador bloqueó la ventana.'
+        );
+
+        return;
+    }
+
+    ventana.document.write(
+        '<html>' +
+        '<head>' +
+        '<title>Transcripción TriageVoz</title>' +
+        '<style>' +
+        'body {' +
+        'font-family: Arial, sans-serif;' +
+        'padding: 40px;' +
+        'line-height: 1.7;' +
+        'color: #222;' +
+        '}' +
+        'h1 {' +
+        'color: #2563eb;' +
+        '}' +
+        '.texto {' +
+        'white-space: pre-wrap;' +
+        'font-size: 16px;' +
+        '}' +
+        '</style>' +
+        '</head>' +
+        '<body>' +
+        '<h1>TriageVoz</h1>' +
+        '<h2>Transcripción de audio</h2>' +
+        '<div class="texto">' +
+        texto +
+        '</div>' +
+        '</body>' +
+        '</html>'
+    );
+
+    ventana.document.close();
+
+    ventana.focus();
+
+    ventana.print();
+}
+
+</script>
+
+{% endblock %}

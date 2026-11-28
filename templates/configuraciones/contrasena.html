@@ -1,0 +1,729 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Seguridad y contraseña | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<style>
+.seguridad-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px 10px 45px;
+    color: #29344a;
+}
+
+.seguridad-hero {
+    padding: 30px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(120deg, #25245f, #5145a9, #7564d8);
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(48,43,120,.15);
+}
+
+.seguridad-hero h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+    font-weight: 800;
+}
+
+.seguridad-hero p {
+    margin: 0;
+    font-size: 14px;
+    opacity: .9;
+    line-height: 1.6;
+}
+
+.seguridad-contenido {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 22px;
+    align-items: start;
+}
+
+.seguridad-formulario,
+.seguridad-consejos {
+    background: white;
+    border: 1px solid #e9eaf2;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(30,41,59,.05);
+}
+
+.seguridad-formulario h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.seguridad-descripcion {
+    color: #7b8498;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.seguridad-campo {
+    margin-bottom: 21px;
+}
+
+.seguridad-campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #45516a;
+    margin-bottom: 9px;
+}
+
+.seguridad-input-contenedor {
+    position: relative;
+}
+
+.seguridad-campo input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 48px 14px 15px;
+    border: 1px solid #dfe3ed;
+    border-radius: 11px;
+    outline: none;
+    font-size: 14px;
+    color: #29344a;
+    background: #fbfcff;
+    transition: .2s;
+}
+
+.seguridad-campo input:focus {
+    border-color: #6555c9;
+    box-shadow: 0 0 0 3px rgba(101,85,201,.12);
+    background: white;
+}
+
+.seguridad-mostrar {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+    color: #758099;
+}
+
+.seguridad-requisitos {
+    background: #f7f7ff;
+    border: 1px solid #ecebfa;
+    border-radius: 12px;
+    padding: 17px;
+    margin: -5px 0 22px;
+}
+
+.seguridad-requisitos h4 {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #45416e;
+}
+
+.requisito {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    color: #858ba0;
+    margin: 11px 0;
+    transition: .2s;
+}
+
+.requisito-icono {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #e9eaf1;
+    color: #858ba0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.requisito.cumplido {
+    color: #168653;
+    font-weight: 700;
+}
+
+.requisito.cumplido .requisito-icono {
+    background: #d8f5e5;
+    color: #168653;
+}
+
+.requisito.no-cumplido .requisito-icono {
+    background: #ffe8e8;
+    color: #cf4552;
+}
+
+.seguridad-progreso {
+    height: 7px;
+    background: #e8e8f1;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.seguridad-progreso-barra {
+    height: 100%;
+    width: 0%;
+    background: #d34c59;
+    border-radius: 20px;
+    transition: width .3s ease, background .3s ease;
+}
+
+.seguridad-progreso-texto {
+    font-size: 11px;
+    color: #858ba0;
+    margin-top: 8px;
+}
+
+.seguridad-coincidencia {
+    font-size: 12px;
+    margin-top: 9px;
+    color: #818ba0;
+}
+
+.seguridad-coincidencia.correcto {
+    color: #168653;
+    font-weight: 700;
+}
+
+.seguridad-coincidencia.incorrecto {
+    color: #d04452;
+    font-weight: 700;
+}
+
+.seguridad-botones {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 27px;
+}
+
+.seguridad-boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 11px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.seguridad-guardar {
+    color: white;
+    background: linear-gradient(120deg, #5145a9, #7564d8);
+}
+
+.seguridad-guardar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 15px rgba(81,69,169,.22);
+}
+
+.seguridad-volver {
+    color: #58647a;
+    background: #eef0f6;
+}
+
+.seguridad-consejos h3 {
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.seguridad-consejo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 19px;
+    align-items: flex-start;
+}
+
+.seguridad-consejo-icono {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #eeebff;
+    font-size: 16px;
+}
+
+.seguridad-consejo strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #39445b;
+}
+
+.seguridad-consejo p {
+    margin: 0;
+    color: #818ba0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.seguridad-mensajes {
+    margin-bottom: 20px;
+}
+
+.seguridad-mensaje {
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.seguridad-mensaje.success {
+    color: #167447;
+    background: #e5f7ed;
+    border: 1px solid #c6eed7;
+}
+
+.seguridad-mensaje.error {
+    color: #b42335;
+    background: #fff0f0;
+    border: 1px solid #ffd4d4;
+}
+
+@media(max-width: 800px) {
+    .seguridad-contenido {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .seguridad-hero {
+        padding: 23px 19px;
+    }
+
+    .seguridad-hero h1 {
+        font-size: 23px;
+    }
+
+    .seguridad-formulario,
+    .seguridad-consejos {
+        padding: 20px;
+    }
+
+    .seguridad-botones {
+        flex-direction: column;
+    }
+
+    .seguridad-boton {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+
+<div class="seguridad-page">
+
+    <section class="seguridad-hero">
+        <h1>Seguridad de tu cuenta</h1>
+        <p>
+            Protege tu información personal actualizando
+            periódicamente tu contraseña de acceso.
+        </p>
+    </section>
+
+    {% if messages %}
+        <div class="seguridad-mensajes">
+            {% for message in messages %}
+                <div class="seguridad-mensaje {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="seguridad-contenido">
+
+        <section class="seguridad-formulario">
+
+            <h2>Cambiar contraseña</h2>
+
+            <p class="seguridad-descripcion">
+                Confirma tu contraseña actual y establece
+                una nueva contraseña segura.
+            </p>
+
+            <form method="POST" id="formSeguridad">
+                {% csrf_token %}
+
+                <div class="seguridad-campo">
+                    <label for="password_actual">
+                        Contraseña actual
+                    </label>
+
+                    <div class="seguridad-input-contenedor">
+                        <input
+                            type="password"
+                            id="password_actual"
+                            name="password_actual"
+                            placeholder="Ingresa tu contraseña actual"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="seguridad-mostrar"
+                            onclick="mostrarContrasena('password_actual', this)"
+                            aria-label="Mostrar contraseña"
+                        >👁</button>
+                    </div>
+                </div>
+
+                <div class="seguridad-campo">
+                    <label for="password_nueva">
+                        Nueva contraseña
+                    </label>
+
+                    <div class="seguridad-input-contenedor">
+                        <input
+                            type="password"
+                            id="password_nueva"
+                            name="password_nueva"
+                            placeholder="Escribe tu nueva contraseña"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="seguridad-mostrar"
+                            onclick="mostrarContrasena('password_nueva', this)"
+                            aria-label="Mostrar contraseña"
+                        >👁</button>
+                    </div>
+                </div>
+
+                <div class="seguridad-requisitos">
+
+                    <h4>Requisitos de seguridad de tu contraseña</h4>
+
+                    <div class="requisito" id="req-longitud">
+                        <span class="requisito-icono">✕</span>
+                        Al menos 8 caracteres
+                    </div>
+
+                    <div class="requisito" id="req-mayuscula">
+                        <span class="requisito-icono">✕</span>
+                        Una letra mayúscula
+                    </div>
+
+                    <div class="requisito" id="req-minuscula">
+                        <span class="requisito-icono">✕</span>
+                        Una letra minúscula
+                    </div>
+
+                    <div class="requisito" id="req-numero">
+                        <span class="requisito-icono">✕</span>
+                        Al menos un número
+                    </div>
+
+                    <div class="requisito" id="req-simbolo">
+                        <span class="requisito-icono">✕</span>
+                        Un símbolo especial
+                    </div>
+
+                    <div class="seguridad-progreso">
+                        <div
+                            class="seguridad-progreso-barra"
+                            id="barraProgreso"
+                        ></div>
+                    </div>
+
+                    <div
+                        class="seguridad-progreso-texto"
+                        id="textoProgreso"
+                    >
+                        0 de 5 requisitos cumplidos
+                    </div>
+
+                </div>
+
+                <div class="seguridad-campo">
+                    <label for="password_confirmar">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <div class="seguridad-input-contenedor">
+                        <input
+                            type="password"
+                            id="password_confirmar"
+                            name="password_confirmar"
+                            placeholder="Repite tu nueva contraseña"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="seguridad-mostrar"
+                            onclick="mostrarContrasena('password_confirmar', this)"
+                            aria-label="Mostrar contraseña"
+                        >👁</button>
+                    </div>
+
+                    <div
+                        id="mensajeCoincidencia"
+                        class="seguridad-coincidencia"
+                    >
+                        Las contraseñas deben coincidir.
+                    </div>
+                </div>
+
+                <div class="seguridad-botones">
+
+                    <button
+                        type="submit"
+                        class="seguridad-boton seguridad-guardar"
+                    >
+                        🔐 Actualizar contraseña
+                    </button>
+
+                    <a
+                        href="{% url 'configuracion_inicio' %}"
+                        class="seguridad-boton seguridad-volver"
+                    >
+                        ← Volver
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <aside class="seguridad-consejos">
+
+            <h3>Consejos de seguridad</h3>
+
+            <div class="seguridad-consejo">
+                <div class="seguridad-consejo-icono">🔒</div>
+                <div>
+                    <strong>Usa contraseñas seguras</strong>
+                    <p>Combina letras, números y símbolos para proteger tu cuenta.</p>
+                </div>
+            </div>
+
+            <div class="seguridad-consejo">
+                <div class="seguridad-consejo-icono">🛡️</div>
+                <div>
+                    <strong>No compartas tu contraseña</strong>
+                    <p>Mantén tus credenciales privadas y evita compartirlas.</p>
+                </div>
+            </div>
+
+            <div class="seguridad-consejo">
+                <div class="seguridad-consejo-icono">🔄</div>
+                <div>
+                    <strong>Evita reutilizar contraseñas</strong>
+                    <p>Utiliza contraseñas diferentes en tus servicios.</p>
+                </div>
+            </div>
+
+            <div class="seguridad-consejo">
+                <div class="seguridad-consejo-icono">👁️</div>
+                <div>
+                    <strong>Verifica antes de guardar</strong>
+                    <p>Comprueba que la nueva contraseña esté escrita correctamente.</p>
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+<script>
+(function () {
+
+    function iniciarSeguridad() {
+
+        const campoNueva = document.getElementById('password_nueva');
+        const campoConfirmar = document.getElementById('password_confirmar');
+        const mensajeCoincidencia = document.getElementById('mensajeCoincidencia');
+        const formulario = document.getElementById('formSeguridad');
+
+        if (!campoNueva || !campoConfirmar || !formulario) {
+            return;
+        }
+
+        const barra = document.getElementById('barraProgreso');
+        const textoProgreso = document.getElementById('textoProgreso');
+
+        window.mostrarContrasena = function (id, boton) {
+
+            const campo = document.getElementById(id);
+
+            if (!campo) return;
+
+            if (campo.type === 'password') {
+                campo.type = 'text';
+                boton.textContent = '🙈';
+                boton.setAttribute('aria-label', 'Ocultar contraseña');
+            } else {
+                campo.type = 'password';
+                boton.textContent = '👁';
+                boton.setAttribute('aria-label', 'Mostrar contraseña');
+            }
+
+        };
+
+        function actualizarRequisito(id, cumple) {
+
+            const elemento = document.getElementById(id);
+
+            if (!elemento) return;
+
+            const icono = elemento.querySelector('.requisito-icono');
+
+            elemento.classList.toggle('cumplido', cumple);
+            elemento.classList.toggle('no-cumplido', !cumple);
+
+            if (icono) {
+                icono.textContent = cumple ? '✓' : '✕';
+            }
+
+        }
+
+        function validarCoincidencia() {
+
+            if (!campoConfirmar.value) {
+
+                mensajeCoincidencia.textContent =
+                    'Las contraseñas deben coincidir.';
+
+                mensajeCoincidencia.className =
+                    'seguridad-coincidencia';
+
+                return false;
+            }
+
+            if (campoNueva.value === campoConfirmar.value) {
+
+                mensajeCoincidencia.textContent =
+                    '✓ Las contraseñas coinciden.';
+
+                mensajeCoincidencia.className =
+                    'seguridad-coincidencia correcto';
+
+                return true;
+
+            } else {
+
+                mensajeCoincidencia.textContent =
+                    '✕ Las contraseñas no coinciden.';
+
+                mensajeCoincidencia.className =
+                    'seguridad-coincidencia incorrecto';
+
+                return false;
+
+            }
+
+        }
+
+        function validarContrasena() {
+
+            const valor = campoNueva.value;
+
+            const requisitos = [
+                valor.length >= 8,
+                /[A-Z]/.test(valor),
+                /[a-z]/.test(valor),
+                /[0-9]/.test(valor),
+                /[^A-Za-z0-9]/.test(valor)
+            ];
+
+            const ids = [
+                'req-longitud',
+                'req-mayuscula',
+                'req-minuscula',
+                'req-numero',
+                'req-simbolo'
+            ];
+
+            let cumplidos = 0;
+
+            requisitos.forEach(function (cumple, indice) {
+
+                actualizarRequisito(ids[indice], cumple);
+
+                if (cumple) {
+                    cumplidos++;
+                }
+
+            });
+
+            const porcentaje = (cumplidos / 5) * 100;
+
+            barra.style.width = porcentaje + '%';
+
+            if (cumplidos === 5) {
+                barra.style.background = '#16a765';
+                textoProgreso.textContent = '¡Excelente! 5 de 5 requisitos cumplidos.';
+            } else if (cumplidos >= 3) {
+                barra.style.background = '#e6a23c';
+                textoProgreso.textContent = cumplidos + ' de 5 requisitos cumplidos.';
+            } else {
+                barra.style.background = '#d34c59';
+                textoProgreso.textContent = cumplidos + ' de 5 requisitos cumplidos.';
+            }
+
+            validarCoincidencia();
+
+            return cumplidos === 5;
+
+        }
+
+        campoNueva.addEventListener('input', validarContrasena);
+        campoConfirmar.addEventListener('input', validarCoincidencia);
+
+        formulario.addEventListener('submit', function (event) {
+
+            const contrasenaValida = validarContrasena();
+            const coinciden = validarCoincidencia();
+
+            if (!contrasenaValida || !coinciden) {
+
+                event.preventDefault();
+
+                alert(
+                    'La contraseña debe cumplir los cinco requisitos y ambas contraseñas deben coincidir.'
+                );
+
+            }
+
+        });
+
+        validarContrasena();
+
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', iniciarSeguridad);
+    } else {
+        iniciarSeguridad();
+    }
+
+})();
+</script>
+
+{% endblock %}

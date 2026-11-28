@@ -1,0 +1,382 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}Mi perfil | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<style>
+    .perfil-page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px 10px 45px;
+        color: #29344a;
+    }
+
+    .perfil-hero {
+        padding: 30px;
+        border-radius: 20px;
+        color: white;
+        background: linear-gradient(120deg, #25245f, #5145a9, #7564d8);
+        margin-bottom: 25px;
+        box-shadow: 0 10px 25px rgba(48,43,120,.15);
+    }
+
+    .perfil-hero h1 {
+        font-size: 28px;
+        margin: 0 0 10px;
+        font-weight: 800;
+    }
+
+    .perfil-hero p {
+        margin: 0;
+        font-size: 14px;
+        opacity: .9;
+        line-height: 1.6;
+    }
+
+    .perfil-contenido {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+    }
+
+    .perfil-resumen,
+    .perfil-formulario {
+        background: white;
+        border: 1px solid #e9eaf2;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 5px 18px rgba(30,41,59,.05);
+    }
+
+    .perfil-resumen {
+        text-align: center;
+    }
+
+    .perfil-avatar {
+        width: 95px;
+        height: 95px;
+        margin: 0 auto 18px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        color: white;
+        font-size: 35px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #5145a9, #8272e9);
+        box-shadow: 0 7px 18px rgba(81,69,169,.25);
+    }
+
+    .perfil-resumen h2 {
+        font-size: 19px;
+        margin: 0 0 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .perfil-resumen p {
+        color: #778198;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .perfil-etiqueta {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 7px 13px;
+        border-radius: 30px;
+        color: #5145a9;
+        background: #eeebff;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .perfil-formulario h2 {
+        font-size: 20px;
+        margin: 0 0 8px;
+    }
+
+    .perfil-descripcion {
+        font-size: 13px;
+        color: #7b8498;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .perfil-campo {
+        margin-bottom: 20px;
+    }
+
+    .perfil-campo label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #45516a;
+        margin-bottom: 9px;
+    }
+
+    .perfil-campo input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border: 1px solid #dfe3ed;
+        border-radius: 11px;
+        outline: none;
+        font-size: 14px;
+        color: #29344a;
+        background: #fbfcff;
+        transition: .2s;
+    }
+
+    .perfil-campo input:focus {
+        border-color: #6555c9;
+        box-shadow: 0 0 0 3px rgba(101,85,201,.12);
+        background: white;
+    }
+
+    .perfil-campo input[readonly] {
+        background: #f0f2f7;
+        color: #778198;
+        cursor: not-allowed;
+    }
+
+    .perfil-ayuda {
+        display: block;
+        margin-top: 7px;
+        color: #9099aa;
+        font-size: 11px;
+    }
+
+    .perfil-botones {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .perfil-boton {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 20px;
+        border: none;
+        border-radius: 11px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .perfil-boton-guardar {
+        color: white;
+        background: linear-gradient(120deg, #5145a9, #7564d8);
+    }
+
+    .perfil-boton-guardar:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 15px rgba(81,69,169,.22);
+    }
+
+    .perfil-boton-volver {
+        color: #58647a;
+        background: #eef0f6;
+    }
+
+    .perfil-mensajes {
+        margin-bottom: 20px;
+    }
+
+    .perfil-mensaje {
+        padding: 13px 16px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        font-size: 13px;
+    }
+
+    .perfil-mensaje.success {
+        color: #167447;
+        background: #e5f7ed;
+        border: 1px solid #c6eed7;
+    }
+
+    .perfil-mensaje.error {
+        color: #b42335;
+        background: #fff0f0;
+        border: 1px solid #ffd4d4;
+    }
+
+    @media(max-width: 800px) {
+        .perfil-contenido {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media(max-width: 500px) {
+        .perfil-hero {
+            padding: 23px 19px;
+        }
+
+        .perfil-hero h1 {
+            font-size: 23px;
+        }
+
+        .perfil-resumen,
+        .perfil-formulario {
+            padding: 20px;
+        }
+
+        .perfil-botones {
+            flex-direction: column;
+        }
+
+        .perfil-boton {
+            width: 100%;
+            box-sizing: border-box;
+        }
+    }
+</style>
+
+<div class="perfil-page">
+
+    <section class="perfil-hero">
+        <h1>Mi perfil de usuario</h1>
+        <p>
+            Consulta y actualiza tu información personal
+            dentro de la plataforma TriageVoz.
+        </p>
+    </section>
+
+    {% if messages %}
+        <div class="perfil-mensajes">
+            {% for message in messages %}
+                <div class="perfil-mensaje {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="perfil-contenido">
+
+        <aside class="perfil-resumen">
+
+            <div class="perfil-avatar">
+                {{ usuario.first_name|default:usuario.username|first|upper }}
+            </div>
+
+            <h2>
+                {{ usuario.get_full_name|default:usuario.username }}
+            </h2>
+
+            <p>
+                {{ usuario.email|default:"Sin correo registrado" }}
+            </p>
+
+            {% if usuario.is_staff %}
+                <span class="perfil-etiqueta">
+                    Administrador
+                </span>
+            {% else %}
+                <span class="perfil-etiqueta">
+                    Usuario de TriageVoz
+                </span>
+            {% endif %}
+
+        </aside>
+
+        <section class="perfil-formulario">
+
+            <h2>Información personal</h2>
+
+            <p class="perfil-descripcion">
+                Modifica tus datos personales. Tu nombre de usuario
+                no se puede cambiar desde esta sección.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="perfil-campo">
+                    <label>Nombre de usuario</label>
+
+                    <input
+                        type="text"
+                        value="{{ usuario.username }}"
+                        readonly
+                    >
+
+                    <span class="perfil-ayuda">
+                        Identificador de tu cuenta.
+                    </span>
+                </div>
+
+                <div class="perfil-campo">
+                    <label for="first_name">Nombre</label>
+
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        value="{{ usuario.first_name }}"
+                        placeholder="Escribe tu nombre"
+                        required
+                    >
+                </div>
+
+                <div class="perfil-campo">
+                    <label for="last_name">Apellido</label>
+
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        value="{{ usuario.last_name }}"
+                        placeholder="Escribe tu apellido"
+                    >
+                </div>
+
+                <div class="perfil-campo">
+                    <label for="email">Correo electrónico</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ usuario.email }}"
+                        placeholder="ejemplo@correo.com"
+                        required
+                    >
+                </div>
+
+                <div class="perfil-botones">
+
+                    <button
+                        type="submit"
+                        class="perfil-boton perfil-boton-guardar"
+                    >
+                        💾 Guardar cambios
+                    </button>
+
+                    <a
+                        href="{% url 'configuracion_inicio' %}"
+                        class="perfil-boton perfil-boton-volver"
+                    >
+                        ← Volver
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,824 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio | TriageVoz{% endblock %}
+
+{% block contenido %}
+
+<div class="inicio-dashboard">
+
+    <!-- =====================================================
+         HERO PRINCIPAL
+    ====================================================== -->
+
+    <section class="inicio-hero">
+
+        <div class="hero-fondo hero-fondo-1"></div>
+        <div class="hero-fondo hero-fondo-2"></div>
+
+        <div class="hero-contenido">
+
+            <div class="hero-etiqueta">
+                <span class="pulso"></span>
+                SISTEMA OPERATIVO
+            </div>
+
+            <h1>
+                Bienvenido,
+                <span>{{ request.user.username }}</span>
+            </h1>
+
+            <p>
+                Administra pacientes, citas y procesos de
+                reconocimiento de voz desde un solo lugar.
+            </p>
+
+            <div class="hero-botones">
+
+                <a href="{% url 'crear_paciente' %}"
+                   class="hero-btn hero-btn-principal">
+
+                    <span>＋</span>
+                    Nuevo paciente
+
+                </a>
+
+                <a href="{% url 'lista_pacientes' %}"
+                   class="hero-btn hero-btn-secundario">
+
+                    Ver pacientes
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- VISUAL DEL HERO -->
+
+        <div class="hero-visual">
+
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+
+            <div class="escucha-card">
+
+                <div class="escucha-top">
+
+                    <div class="escucha-icono">
+                        🎙
+                    </div>
+
+                    <div>
+                        <strong>
+                            TriageVoz
+                        </strong>
+
+                        <span>
+                            Reconocimiento inteligente
+                        </span>
+                    </div>
+
+                    <div class="estado-online">
+                        <i></i>
+                        ONLINE
+                    </div>
+
+                </div>
+
+                <div class="onda">
+
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+
+                </div>
+
+                <div class="escucha-texto">
+                    Escuchando y procesando información...
+                </div>
+
+                <div class="proceso">
+
+                    <span class="proceso-activo">
+                        VOZ
+                    </span>
+
+                    <b>→</b>
+
+                    <span>
+                        TEXTO
+                    </span>
+
+                    <b>→</b>
+
+                    <span>
+                        NLP
+                    </span>
+
+                    <b>→</b>
+
+                    <span>
+                        TRIAGE
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ESTADÍSTICAS
+    ====================================================== -->
+
+    <section class="inicio-estadisticas">
+
+        <div class="estadistica tarjeta-azul">
+
+            <div class="estadistica-icono">
+                ♙
+            </div>
+
+            <div class="estadistica-info">
+
+                <span>
+                    PACIENTES
+                </span>
+
+                <strong>
+                    {{ total_pacientes }}
+                </strong>
+
+                <small>
+                    Registrados
+                </small>
+
+            </div>
+
+            <div class="estadistica-decoracion"></div>
+
+        </div>
+
+
+        <div class="estadistica tarjeta-cyan">
+
+            <div class="estadistica-icono">
+                ◷
+            </div>
+
+            <div class="estadistica-info">
+
+                <span>
+                    CITAS
+                </span>
+
+                <strong>
+                    {{ total_citas }}
+                </strong>
+
+                <small>
+                    Solicitudes
+                </small>
+
+            </div>
+
+            <div class="estadistica-decoracion"></div>
+
+        </div>
+
+
+        <div class="estadistica tarjeta-violeta">
+
+            <div class="estadistica-icono">
+                🎙
+            </div>
+
+            <div class="estadistica-info">
+
+                <span>
+                    AUDIOS
+                </span>
+
+                <strong>
+                    {{ total_audios }}
+                </strong>
+
+                <small>
+                    Procesados
+                </small>
+
+            </div>
+
+            <div class="estadistica-decoracion"></div>
+
+        </div>
+
+
+        <div class="estadistica tarjeta-roja">
+
+            <div class="estadistica-icono">
+                !
+            </div>
+
+            <div class="estadistica-info">
+
+                <span>
+                    ALERTAS
+                </span>
+
+                <strong>
+                    {{ total_alertas }}
+                </strong>
+
+                <small>
+                    Requieren atención
+                </small>
+
+            </div>
+
+            <div class="estadistica-decoracion"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ====================================================== -->
+
+    <section class="inicio-contenido">
+
+
+        <!-- ACTIVIDAD -->
+
+        <div class="panel-inicio panel-actividad">
+
+            <div class="panel-cabecera">
+
+                <div>
+
+                    <span class="mini-etiqueta">
+                        ACTIVIDAD
+                    </span>
+
+                    <h2>
+                        Resumen del sistema
+                    </h2>
+
+                    <p>
+                        Estado general de TriageVoz
+                    </p>
+
+                </div>
+
+                <div class="sistema-ok">
+                    <i></i>
+                    Funcionando
+                </div>
+
+            </div>
+
+
+            <!-- BARRAS -->
+
+            <div class="actividad-grafica">
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-1">
+                        <span>65%</span>
+                    </div>
+
+                    <small>
+                        LUN
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-2">
+                        <span>82%</span>
+                    </div>
+
+                    <small>
+                        MAR
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-3">
+                        <span>55%</span>
+                    </div>
+
+                    <small>
+                        MIÉ
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-4">
+                        <span>91%</span>
+                    </div>
+
+                    <small>
+                        JUE
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-5">
+                        <span>74%</span>
+                    </div>
+
+                    <small>
+                        VIE
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-6">
+                        <span>88%</span>
+                    </div>
+
+                    <small>
+                        SÁB
+                    </small>
+
+                </div>
+
+
+                <div class="barra-grupo">
+
+                    <div class="barra barra-7">
+                        <span>96%</span>
+                    </div>
+
+                    <small>
+                        DOM
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROCESO -->
+
+            <div class="progreso-sistema">
+
+                <div class="progreso-item">
+
+                    <div class="progreso-icono">
+                        🎙
+                    </div>
+
+                    <div class="progreso-info">
+
+                        <div>
+                            <strong>
+                                Reconocimiento de voz
+                            </strong>
+
+                            <span>
+                                Listo
+                            </span>
+                        </div>
+
+                        <div class="progreso-barra">
+                            <i style="width: 96%;"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progreso-item">
+
+                    <div class="progreso-icono">
+                        ✦
+                    </div>
+
+                    <div class="progreso-info">
+
+                        <div>
+                            <strong>
+                                Análisis NLP
+                            </strong>
+
+                            <span>
+                                Listo
+                            </span>
+                        </div>
+
+                        <div class="progreso-barra">
+                            <i style="width: 88%;"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="progreso-item">
+
+                    <div class="progreso-icono">
+                        +
+                    </div>
+
+                    <div class="progreso-info">
+
+                        <div>
+                            <strong>
+                                Motor de triage
+                            </strong>
+
+                            <span>
+                                Listo
+                            </span>
+                        </div>
+
+                        <div class="progreso-barra">
+                            <i style="width: 92%;"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCIONES -->
+
+        <div class="panel-inicio panel-acciones">
+
+            <div class="panel-cabecera">
+
+                <div>
+
+                    <span class="mini-etiqueta">
+                        ACCESO RÁPIDO
+                    </span>
+
+                    <h2>
+                        ¿Qué deseas hacer?
+                    </h2>
+
+                    <p>
+                        Accede rápidamente a las funciones principales.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="acciones-grid">
+
+                <a href="{% url 'crear_paciente' %}"
+                   class="accion accion-paciente">
+
+                    <div class="accion-icono">
+                        ＋
+                    </div>
+
+                    <div>
+                        <strong>
+                            Nuevo paciente
+                        </strong>
+
+                        <span>
+                            Registrar paciente
+                        </span>
+                    </div>
+
+                    <b>
+                        →
+                    </b>
+
+                </a>
+
+
+                <a href="{% url 'lista_pacientes' %}"
+                   class="accion accion-lista">
+
+                    <div class="accion-icono">
+                        ♙
+                    </div>
+
+                    <div>
+                        <strong>
+                            Pacientes
+                        </strong>
+
+                        <span>
+                            Ver registros
+                        </span>
+                    </div>
+
+                    <b>
+                        →
+                    </b>
+
+                </a>
+
+
+                <a href="#"
+                   class="accion accion-audio">
+
+                    <div class="accion-icono">
+                        🎙
+                    </div>
+
+                    <div>
+                        <strong>
+                            Grabación
+                        </strong>
+
+                        <span>
+                            Capturar voz
+                        </span>
+                    </div>
+
+                    <b>
+                        →
+                    </b>
+
+                </a>
+
+
+                <a href="#"
+                   class="accion accion-nlp">
+
+                    <div class="accion-icono">
+                        ✦
+                    </div>
+
+                    <div>
+                        <strong>
+                            Análisis NLP
+                        </strong>
+
+                        <span>
+                            Procesar información
+                        </span>
+                    </div>
+
+                    <b>
+                        →
+                    </b>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PARTE INFERIOR
+    ====================================================== -->
+
+    <section class="inicio-inferior">
+
+
+        <!-- PACIENTES -->
+
+        <div class="panel-inicio pacientes-panel">
+
+            <div class="panel-cabecera">
+
+                <div>
+
+                    <span class="mini-etiqueta">
+                        REGISTRO CLÍNICO
+                    </span>
+
+                    <h2>
+                        Pacientes recientes
+                    </h2>
+
+                </div>
+
+                <a href="{% url 'lista_pacientes' %}"
+                   class="ver-todos">
+                    Ver todos →
+                </a>
+
+            </div>
+
+
+            {% if pacientes_recientes %}
+
+                <div class="pacientes-recientes">
+
+                    {% for paciente in pacientes_recientes %}
+
+                    <div class="paciente-item">
+
+                        <div class="paciente-avatar">
+                            {{ paciente.nombre_completo|first|upper }}
+                        </div>
+
+                        <div class="paciente-datos">
+
+                            <strong>
+                                {{ paciente.nombre_completo }}
+                            </strong>
+
+                            <span>
+                                {{ paciente.edad }} años · {{ paciente.sexo }}
+                            </span>
+
+                        </div>
+
+                        <div class="paciente-check">
+                            ✓
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="sin-registros">
+
+                    <div class="sin-registros-icono">
+                        ♙
+                    </div>
+
+                    <strong>
+                        No hay pacientes registrados
+                    </strong>
+
+                    <span>
+                        Los pacientes nuevos aparecerán aquí.
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- CITAS -->
+
+        <div class="panel-inicio citas-panel">
+
+            <div class="panel-cabecera">
+
+                <div>
+
+                    <span class="mini-etiqueta">
+                        AGENDA
+                    </span>
+
+                    <h2>
+                        Citas recientes
+                    </h2>
+
+                </div>
+
+                <span class="en-vivo">
+                    EN VIVO
+                </span>
+
+            </div>
+
+
+            {% if citas_recientes %}
+
+                <div class="citas-lista">
+
+                    {% for cita in citas_recientes %}
+
+                    <div class="cita-item">
+
+                        <div class="cita-icono">
+                            ◷
+                        </div>
+
+                        <div class="cita-datos">
+
+                            <strong>
+                                {{ cita.usuario.username }}
+                            </strong>
+
+                            <span>
+                                Solicitud de cita
+                            </span>
+
+                        </div>
+
+                        <span class="cita-estado
+                            {% if cita.estado == 'Confirmada' %}
+                                confirmada
+                            {% elif cita.estado == 'Rechazada' %}
+                                rechazada
+                            {% else %}
+                                pendiente
+                            {% endif %}">
+
+                            {{ cita.estado }}
+
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="sin-registros">
+
+                    <div class="sin-registros-icono">
+                        ◷
+                    </div>
+
+                    <strong>
+                        No hay citas registradas
+                    </strong>
+
+                    <span>
+                        Las solicitudes aparecerán aquí.
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="inicio-footer">
+
+        <div>
+
+            <strong>
+                TriageVoz
+            </strong>
+
+            <span>
+                Sistema inteligente de reconocimiento de voz
+            </span>
+
+        </div>
+
+        <div class="footer-online">
+            <i></i>
+            Sistema en línea
+        </div>
+
+    </footer>
+
+</div>
+
+{% endblock %}

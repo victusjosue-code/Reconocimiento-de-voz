@@ -1,0 +1,659 @@
+
+{% extends 'base.html' %}
+
+{% block titulo %}
+Historial de Triage | TriageVoz
+{% endblock %}
+
+{% block estilos %}
+<style>
+
+.historial-container {
+    padding: 25px;
+    color: #263247;
+}
+
+.historial-header {
+    background: linear-gradient(135deg, #172554, #334b91);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(23, 37, 84, .15);
+}
+
+.historial-header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.historial-header p {
+    margin: 0;
+    color: #dbeafe;
+    font-size: 14px;
+}
+
+.historial-resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.resumen-card {
+    background: white;
+    border: 1px solid #e7eaf0;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.04);
+    transition: .25s ease;
+}
+
+.resumen-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(0,0,0,.08);
+}
+
+.resumen-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.resumen-card strong {
+    font-size: 30px;
+    color: #172554;
+}
+
+.resumen-card.total { border-bottom: 4px solid #3154a4; }
+.resumen-card.urgente { border-bottom: 4px solid #dc2626; }
+.resumen-card.alta { border-bottom: 4px solid #ea580c; }
+.resumen-card.media { border-bottom: 4px solid #eab308; }
+.resumen-card.baja { border-bottom: 4px solid #16a34a; }
+
+.historial-panel {
+    background: white;
+    border: 1px solid #e7eaf0;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0,0,0,.035);
+}
+
+.panel-titulo {
+    padding: 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.panel-titulo h2 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    color: #1e293b;
+}
+
+.panel-titulo p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* BUSCADOR Y FILTROS */
+
+.filtros-historial {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.campo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-filtro label {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.busqueda-grupo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 280px;
+    padding: 0 13px;
+    border: 1px solid #dbe2ec;
+    border-radius: 10px;
+    background: #fff;
+    transition: .2s;
+}
+
+.busqueda-grupo:focus-within {
+    border-color: #3154a4;
+    box-shadow: 0 0 0 3px rgba(49,84,164,.10);
+}
+
+.busqueda-grupo span {
+    font-size: 17px;
+    color: #64748b;
+}
+
+.busqueda-grupo input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 13px;
+}
+
+.busqueda-grupo input::placeholder {
+    color: #94a3b8;
+}
+
+.campo-filtro select {
+    min-width: 210px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ec;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.campo-filtro select:focus {
+    border-color: #3154a4;
+    box-shadow: 0 0 0 3px rgba(49,84,164,.10);
+}
+
+.btn-buscar {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 10px;
+    background: #3154a4;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-buscar:hover {
+    background: #233f83;
+    transform: translateY(-2px);
+}
+
+.btn-limpiar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn-limpiar:hover {
+    background: #e2e8f0;
+}
+
+/* RESULTADOS */
+
+.resultados-info {
+    padding: 15px 22px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf0f5;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.resultados-info strong {
+    color: #3154a4;
+}
+
+/* TABLA */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-historial {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+.tabla-historial th {
+    background: #f8fafc;
+    color: #64748b;
+    text-align: left;
+    padding: 16px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+.tabla-historial td {
+    padding: 17px 15px;
+    border-top: 1px solid #edf0f5;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tabla-historial tbody tr {
+    transition: .2s;
+}
+
+.tabla-historial tbody tr:hover {
+    background: #f8faff;
+}
+
+.paciente-nombre {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.paciente-id {
+    display: block;
+    margin-top: 5px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.prioridad {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.prioridad.urgente {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.prioridad.alta {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+.prioridad.media {
+    color: #a16207;
+    background: #fef9c3;
+}
+
+.prioridad.baja {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.motivo-texto {
+    max-width: 220px;
+    color: #475569;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.responsable {
+    color: #334155;
+    font-weight: 600;
+}
+
+.fecha-texto {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+.btn-consultar {
+    display: inline-block;
+    background: #eaf0ff;
+    color: #3154a4;
+    text-decoration: none;
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+    white-space: nowrap;
+}
+
+.btn-consultar:hover {
+    background: #3154a4;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.sin-registros {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.sin-registros .icono {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.sin-registros h3 {
+    color: #334155;
+    margin-bottom: 9px;
+}
+
+.sin-registros p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .historial-container {
+        padding: 14px;
+    }
+
+    .historial-header {
+        padding: 23px;
+    }
+
+    .historial-header h1 {
+        font-size: 23px;
+    }
+
+    .historial-resumen {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .resumen-card {
+        padding: 17px;
+    }
+
+    .resumen-card strong {
+        font-size: 25px;
+    }
+
+    .filtros-historial {
+        align-items: stretch;
+    }
+
+    .campo-filtro,
+    .busqueda-grupo {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .campo-filtro select,
+    .btn-buscar,
+    .btn-limpiar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .historial-resumen {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block contenido %}
+
+<div class="historial-container">
+
+    <div class="historial-header">
+        <h1>📋 Historial de Triage</h1>
+        <p>
+            Consulta y administra las clasificaciones de prioridad
+            realizadas dentro del sistema TriageVoz.
+        </p>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+
+    <div class="historial-resumen">
+
+        <div class="resumen-card total">
+            <span>📋 Total de clasificaciones</span>
+            <strong>{{ total_clasificaciones }}</strong>
+        </div>
+
+        <div class="resumen-card urgente">
+            <span>🔴 Prioridad urgente</span>
+            <strong>{{ total_urgentes }}</strong>
+        </div>
+
+        <div class="resumen-card alta">
+            <span>🟠 Prioridad alta</span>
+            <strong>{{ total_altas }}</strong>
+        </div>
+
+        <div class="resumen-card media">
+            <span>🟡 Prioridad media</span>
+            <strong>{{ total_medias }}</strong>
+        </div>
+
+        <div class="resumen-card baja">
+            <span>🟢 Prioridad baja</span>
+            <strong>{{ total_bajas }}</strong>
+        </div>
+
+    </div>
+
+    <!-- HISTORIAL -->
+
+    <div class="historial-panel">
+
+        <div class="panel-titulo">
+
+            <h2>Registro de clasificaciones</h2>
+
+            <p>
+                Historial de pacientes evaluados y sus niveles de prioridad.
+            </p>
+
+            <!-- BUSCADOR Y FILTRO -->
+
+            <form method="GET" class="filtros-historial">
+
+                <div class="campo-filtro">
+                    <label for="buscar">Buscar paciente</label>
+
+                    <div class="busqueda-grupo">
+                        <span>🔎</span>
+                        <input
+                            type="text"
+                            name="buscar"
+                            id="buscar"
+                            placeholder="Escribe el nombre del paciente..."
+                            value="{{ busqueda }}"
+                        >
+                    </div>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="prioridad">Filtrar por prioridad</label>
+
+                    <select name="prioridad" id="prioridad">
+
+                        <option value=""
+                            {% if not prioridad_seleccionada %}selected{% endif %}>
+                            Todas las prioridades
+                        </option>
+
+                        <option value="urgente"
+                            {% if prioridad_seleccionada == 'urgente' %}selected{% endif %}>
+                            🔴 Urgente
+                        </option>
+
+                        <option value="alta"
+                            {% if prioridad_seleccionada == 'alta' %}selected{% endif %}>
+                            🟠 Prioridad alta
+                        </option>
+
+                        <option value="media"
+                            {% if prioridad_seleccionada == 'media' %}selected{% endif %}>
+                            🟡 Prioridad media
+                        </option>
+
+                        <option value="baja"
+                            {% if prioridad_seleccionada == 'baja' %}selected{% endif %}>
+                            🟢 Prioridad baja
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-buscar">
+                    🔍 Buscar
+                </button>
+
+                {% if busqueda or prioridad_seleccionada %}
+                    <a
+                        href="{% url 'historial_triage' %}"
+                        class="btn-limpiar"
+                    >
+                        ✕ Limpiar filtros
+                    </a>
+                {% endif %}
+
+            </form>
+
+        </div>
+
+        {% if clasificaciones %}
+
+            <div class="resultados-info">
+                Se encontraron
+                <strong>{{ clasificaciones|length }}</strong>
+                clasificaciones con los filtros seleccionados.
+            </div>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-historial">
+
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Prioridad</th>
+                            <th>Motivo</th>
+                            <th>Responsable</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for clasificacion in clasificaciones %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="paciente-nombre">
+                                        {{ clasificacion.transcripcion.audio.paciente.nombre_completo }}
+                                    </span>
+
+                                    <span class="paciente-id">
+                                        Triage #{{ clasificacion.id }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="prioridad {{ clasificacion.nivel_prioridad }}">
+                                        {{ clasificacion.get_nivel_prioridad_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="motivo-texto">
+                                        {{ clasificacion.motivo|truncatechars:100 }}
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="responsable">
+
+                                        {% if clasificacion.usuario_responsable %}
+
+                                            {% if clasificacion.usuario_responsable.get_full_name %}
+                                                {{ clasificacion.usuario_responsable.get_full_name }}
+                                            {% else %}
+                                                {{ clasificacion.usuario_responsable.username }}
+                                            {% endif %}
+
+                                        {% else %}
+                                            No asignado
+                                        {% endif %}
+
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="fecha-texto">
+                                        {{ clasificacion.fecha_clasificacion|date:"d/m/Y H:i" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="{% url 'clasificar_triage' clasificacion.transcripcion.id %}"
+                                        class="btn-consultar"
+                                    >
+                                        Consultar / Editar
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="sin-registros">
+
+                <div class="icono">📂</div>
+
+                <h3>No se encontraron clasificaciones</h3>
+
+                <p>
+                    {% if busqueda %}
+                        No hay pacientes que coincidan con "{{ busqueda }}".
+                        Comprueba el nombre e inténtalo nuevamente.
+                    {% else %}
+                        No se encontraron clasificaciones para los filtros seleccionados.
+                        Cuando realices una clasificación de Triage,
+                        aparecerá registrada en esta sección.
+                    {% endif %}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

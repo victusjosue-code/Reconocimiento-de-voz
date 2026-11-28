@@ -1,0 +1,517 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+Pacientes | TriageVoz
+{% endblock %}
+
+{% block contenido %}
+
+<div class="pacientes-page">
+
+    <!-- =====================================================
+         CABECERA
+    ====================================================== -->
+
+    <section class="pacientes-header">
+
+        <div class="pacientes-header-info">
+
+            <div class="pacientes-breadcrumb">
+                <span>⌂</span>
+                <span>/</span>
+                <strong>Pacientes</strong>
+            </div>
+
+            <h1>
+                Gestión de pacientes
+            </h1>
+
+            <p>
+                Administra y consulta la información de los pacientes
+                registrados en TriageVoz.
+            </p>
+
+        </div>
+
+
+        <!-- BOTÓN NUEVO PACIENTE -->
+
+        <a href="{% url 'crear_paciente' %}"
+           class="btn-nuevo-paciente">
+
+            <span class="btn-icono">
+                +
+            </span>
+
+            <span>
+                Nuevo paciente
+            </span>
+
+        </a>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         ESTADÍSTICAS
+    ====================================================== -->
+
+    <section class="pacientes-stats">
+
+        <!-- TOTAL -->
+
+        <div class="paciente-stat-card">
+
+            <div class="paciente-stat-icono total">
+                ♙
+            </div>
+
+            <div class="paciente-stat-info">
+
+                <span>
+                    Pacientes registrados
+                </span>
+
+                <strong>
+                    {{ pacientes|length }}
+                </strong>
+
+            </div>
+
+            <div class="stat-decoracion"></div>
+
+        </div>
+
+
+        <!-- ESTADO -->
+
+        <div class="paciente-stat-card">
+
+            <div class="paciente-stat-icono activos">
+                ✓
+            </div>
+
+            <div class="paciente-stat-info">
+
+                <span>
+                    Estado del sistema
+                </span>
+
+                <strong class="texto-activo">
+                    Activo
+                </strong>
+
+            </div>
+
+            <div class="estado-punto"></div>
+
+        </div>
+
+
+        <!-- SISTEMA -->
+
+        <div class="paciente-stat-card">
+
+            <div class="paciente-stat-icono sistema">
+                TV
+            </div>
+
+            <div class="paciente-stat-info">
+
+                <span>
+                    Plataforma
+                </span>
+
+                <strong>
+                    TriageVoz
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PANEL PRINCIPAL
+    ====================================================== -->
+
+    <section class="pacientes-card">
+
+        <!-- CABECERA DEL PANEL -->
+
+        <div class="pacientes-card-header">
+
+            <div>
+
+                <span class="panel-etiqueta">
+                    REGISTRO CLÍNICO
+                </span>
+
+                <h2>
+                    Pacientes registrados
+                </h2>
+
+                <p>
+                    Información almacenada en el sistema.
+                </p>
+
+            </div>
+
+
+            <!-- BUSCADOR VISUAL -->
+
+            <div class="pacientes-busqueda">
+
+                <span>
+                    ⌕
+                </span>
+
+                <input
+                    type="text"
+                    id="buscarPaciente"
+                    placeholder="Buscar paciente..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             TABLA
+        ================================================== -->
+
+        {% if pacientes %}
+
+        <div class="tabla-pacientes-contenedor">
+
+            <table class="tabla-pacientes">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            PACIENTE
+                        </th>
+
+                        <th>
+                            EDAD
+                        </th>
+
+                        <th>
+                            SEXO
+                        </th>
+
+                        <th>
+                            MOTIVO DE CONSULTA
+                        </th>
+
+                        <th>
+                            FECHA DE REGISTRO
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="tablaPacientes">
+
+                    {% for paciente in pacientes %}
+
+                    <tr class="paciente-fila">
+
+                        <!-- PACIENTE -->
+
+                        <td>
+
+                            <div class="paciente-identidad">
+
+                                <div class="paciente-avatar">
+
+                                    {{ paciente.nombre_completo|first|upper }}
+
+                                </div>
+
+                                <div class="paciente-nombre">
+
+                                    <strong>
+                                        {{ paciente.nombre_completo }}
+                                    </strong>
+
+                                    <span>
+                                        Paciente registrado
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- EDAD -->
+
+                        <td>
+
+                            <span class="dato-paciente">
+                                {{ paciente.edad }}
+                                <small>años</small>
+                            </span>
+
+                        </td>
+
+
+                        <!-- SEXO -->
+
+                        <td>
+
+                            <span class="sexo-badge">
+                                {{ paciente.sexo }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- MOTIVO -->
+
+                        <td>
+
+                            <div class="motivo-paciente">
+
+                                {{ paciente.motivo_consulta|truncatechars:65 }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- FECHA -->
+
+                        <td>
+
+                            <div class="fecha-paciente">
+
+                                <strong>
+                                    {{ paciente.fecha_registro|date:"d/m/Y" }}
+                                </strong>
+
+                                <span>
+                                    {{ paciente.fecha_registro|date:"H:i" }}
+                                </span>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =================================================
+             CONTADOR
+        ================================================== -->
+
+        <div class="pacientes-card-footer">
+
+            <span>
+                Mostrando
+                <strong id="contadorPacientes">
+                    {{ pacientes|length }}
+                </strong>
+                paciente(s)
+            </span>
+
+            <span class="sistema-en-linea">
+                <i></i>
+                Sistema en línea
+            </span>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- =================================================
+             ESTADO VACÍO
+        ================================================== -->
+
+        <div class="estado-vacio">
+
+            <div class="estado-vacio-animacion">
+
+                <div class="estado-circulo">
+
+                    <span>
+                        ♙
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <h3>
+                Aún no hay pacientes registrados
+            </h3>
+
+            <p>
+                Comienza agregando el primer paciente
+                al sistema TriageVoz.
+            </p>
+
+
+            <a href="{% url 'crear_paciente' %}"
+               class="btn-crear-vacio">
+
+                <span>
+                    +
+                </span>
+
+                Registrar primer paciente
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =====================================================
+         INFORMACIÓN INFERIOR
+    ====================================================== -->
+
+    <section class="pacientes-info-grid">
+
+        <div class="info-mini-card">
+
+            <div class="info-mini-icono">
+                🎙
+            </div>
+
+            <div>
+
+                <strong>
+                    Reconocimiento de voz
+                </strong>
+
+                <span>
+                    Los datos podrán integrarse
+                    con el proceso de transcripción.
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="info-mini-card">
+
+            <div class="info-mini-icono">
+                ✦
+            </div>
+
+            <div>
+
+                <strong>
+                    Análisis inteligente
+                </strong>
+
+                <span>
+                    TriageVoz prepara la información
+                    para el análisis NLP y triage.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+
+<!-- =========================================================
+     BUSCADOR DE PACIENTES
+========================================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const buscador =
+        document.getElementById("buscarPaciente");
+
+    const filas =
+        document.querySelectorAll(".paciente-fila");
+
+    const contador =
+        document.getElementById("contadorPacientes");
+
+
+    if (!buscador) {
+        return;
+    }
+
+
+    buscador.addEventListener("input", function () {
+
+        const texto =
+            this.value.toLowerCase().trim();
+
+        let encontrados = 0;
+
+
+        filas.forEach(function (fila) {
+
+            const contenido =
+                fila.textContent.toLowerCase();
+
+            if (contenido.includes(texto)) {
+
+                fila.style.display = "";
+
+                encontrados++;
+
+            } else {
+
+                fila.style.display = "none";
+
+            }
+
+        });
+
+
+        if (contador) {
+
+            contador.textContent =
+                encontrados;
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

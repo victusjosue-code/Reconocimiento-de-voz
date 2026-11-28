@@ -1,0 +1,225 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de citas | TriageVoz</title>
+    <link rel="stylesheet" href="{% static 'css/citas.css' %}">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <a href="{% url 'panel_administracion' %}" class="marca">
+            <div class="marca-icono">〰</div>
+            <div>
+                <strong>TriageVoz</strong>
+                <small>ADMINISTRACIÓN</small>
+            </div>
+        </a>
+
+        <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+        <nav class="menu">
+            <a href="{% url 'panel_administracion' %}">
+                <span>⌂</span> Panel principal
+            </a>
+            <a href="{% url 'citas:lista_administrativa' %}" class="activo">
+                <span>▦</span> Solicitudes de citas
+            </a>
+            <a href="{% url 'admin:auth_user_changelist' %}">
+                <span>♙</span> Usuarios
+            </a>
+        </nav>
+
+        <div class="sidebar-inferior">
+            <div class="ayuda-icono">♡</div>
+            <strong>Atención con calidad</strong>
+            <p>Organiza y gestiona cada solicitud de tus pacientes.</p>
+            <a href="{% url 'cerrar_sesion' %}">↪ Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <main class="principal">
+
+        <header class="encabezado">
+            <div>
+                <span class="subtitulo">GESTIÓN ADMINISTRATIVA</span>
+                <h2>Solicitudes de citas</h2>
+            </div>
+
+            <div class="usuario">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="contenido">
+
+            <div class="introduccion">
+                <div>
+                    <h1>Gestión de solicitudes</h1>
+                    <p>Consulta, revisa y administra las citas solicitadas por los pacientes.</p>
+                </div>
+                <div class="fecha-actual">
+                    <span>●</span> Sistema activo
+                </div>
+            </div>
+
+            <section class="estadisticas">
+
+                <article class="tarjeta-stat">
+                    <div class="icono-total">▦</div>
+                    <span>Total de solicitudes</span>
+                    <h2>{{ total_citas }}</h2>
+                    <small>Registradas en el sistema</small>
+                </article>
+
+                <article class="tarjeta-stat">
+                    <div class="icono-pendiente">◷</div>
+                    <span>Pendientes</span>
+                    <h2>{{ pendientes }}</h2>
+                    <small>Requieren revisión</small>
+                </article>
+
+                <article class="tarjeta-stat">
+                    <div class="icono-confirmada">✓</div>
+                    <span>Confirmadas</span>
+                    <h2>{{ confirmadas }}</h2>
+                    <small>Solicitudes aprobadas</small>
+                </article>
+
+                <article class="tarjeta-stat">
+                    <div class="icono-rechazada">×</div>
+                    <span>Rechazadas</span>
+                    <h2>{{ rechazadas }}</h2>
+                    <small>Solicitudes no aprobadas</small>
+                </article>
+
+            </section>
+
+            <section class="solicitudes">
+
+                <div class="solicitudes-cabecera">
+                    <div>
+                        <h2>Listado de pacientes</h2>
+                        <p>Administra las solicitudes recibidas</p>
+                    </div>
+                    <span class="contador">{{ solicitudes|length }} resultados</span>
+                </div>
+
+                <form method="GET" class="filtros">
+                    <div class="buscador">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            name="buscar"
+                            placeholder="Buscar paciente o motivo..."
+                            value="{{ busqueda }}"
+                        >
+                    </div>
+
+                    <select name="estado">
+                        <option value="">Todos los estados</option>
+                        {% for codigo, nombre in estados %}
+                        <option value="{{ codigo }}"
+                            {% if estado_seleccionado == codigo %}selected{% endif %}>
+                            {{ nombre }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit">Filtrar</button>
+                    <a href="{% url 'citas:lista_administrativa' %}" class="limpiar">Limpiar</a>
+                </form>
+
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PACIENTE</th>
+                                <th>FECHA SOLICITADA</th>
+                                <th>MOTIVO</th>
+                                <th>ESTADO</th>
+                                <th>ACCIÓN</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for cita in solicitudes %}
+                            <tr>
+                                <td>
+                                    <div class="paciente">
+                                        <div class="paciente-avatar">
+                                            {{ cita.usuario.username|first|upper }}
+                                        </div>
+                                        <div>
+                                            <strong>
+                                                {{ cita.usuario.get_full_name|default:cita.usuario.username }}
+                                            </strong>
+                                            <small>{{ cita.usuario.email|default:"Sin correo" }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <strong>{{ cita.fecha_solicitada|date:"d/m/Y" }}</strong>
+                                    <small>{{ cita.fecha_solicitada|date:"h:i A" }}</small>
+                                </td>
+
+                                <td class="motivo">
+                                    {{ cita.motivo|truncatechars:48 }}
+                                </td>
+
+                                <td>
+                                    <span class="estado estado-{{ cita.estado|slugify }}">
+                                        {{ cita.estado }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a class="boton-ver"
+                                       href="{% url 'admin:citas_solicitudcita_change' cita.id %}">
+                                        Ver detalles →
+                                    </a>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="sin-resultados">
+                                    <div>▦</div>
+                                    <strong>No hay solicitudes disponibles</strong>
+                                    <p>Cuando los pacientes soliciten citas aparecerán aquí.</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tabla-pie">
+                    <span>Mostrando {{ solicitudes|length }} solicitudes</span>
+                    <span>TriageVoz · Gestión de citas</span>
+                </div>
+
+            </section>
+
+            <footer>
+                © 2026 TriageVoz. Sistema de gestión de citas.
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+</body>
+</html>

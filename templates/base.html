@@ -1,0 +1,547 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block titulo %}TriageVoz{% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/administracion.css' %}">
+    <link rel="stylesheet" href="{% static 'css/temas.css' %}">
+
+    {% block estilos %}
+    {% endblock %}
+
+</head>
+
+<body class="tema-{{ tema_usuario|default:'claro' }}">
+<div class="app">
+
+    <!-- ==========================================
+         ENCABEZADO MÓVIL
+    ========================================== -->
+
+    <header class="mobile-header">
+
+        <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Abrir menú"
+        >
+            ☰
+        </button>
+
+        <div class="mobile-brand">
+
+            <span class="mobile-logo">
+                TV
+            </span>
+
+            <strong>
+                TriageVoz
+            </strong>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         FONDO DEL MENÚ MÓVIL
+    ========================================== -->
+
+    <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+    ></div>
+
+
+    <!-- ==========================================
+         BARRA LATERAL
+    ========================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+    >
+
+        <!-- ======================================
+             CABECERA DEL SIDEBAR
+        ====================================== -->
+
+        <div class="sidebar-header">
+
+            <div class="logo-tira">
+
+                <span>
+                    TV
+                </span>
+
+            </div>
+
+
+            <div class="logo-texto">
+
+                <strong>
+                    TriageVoz
+                </strong>
+
+                <span>
+                    Sistema de reconocimiento
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="mobileCloseBtn"
+                class="mobile-close-btn"
+                aria-label="Cerrar menú"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- ======================================
+             MENÚ PRINCIPAL
+        ====================================== -->
+
+        <nav class="menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+
+            <!-- ==================================
+                 INICIO
+            ================================== -->
+
+            <a
+                href="{% url 'panel_administracion' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'panel_administracion' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ⌂
+                </span>
+
+                <span>
+                    Inicio
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 PACIENTES
+            ================================== -->
+
+            <a
+                href="{% url 'lista_pacientes' %}"
+                class="menu-item {% if 'paciente' in request.resolver_match.url_name|default:'' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ♙
+                </span>
+
+                <span>
+                    Pacientes
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 GRABACIÓN DE AUDIO
+            ================================== -->
+
+            <a
+                href="{% url 'grabar_audio' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'grabar_audio' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ◉
+                </span>
+
+                <span>
+                    Grabación de audio
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 TRANSCRIPCIÓN
+            ================================== -->
+
+            <a
+                href="{% url 'lista_transcripciones' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'lista_transcripciones' or request.resolver_match.url_name == 'generar_transcripcion' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ▤
+                </span>
+
+                <span>
+                    Transcripción
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 ANÁLISIS NLP
+            ================================== -->
+
+            <a
+                href="{% url 'lista_analisis_nlp' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'lista_analisis_nlp' or request.resolver_match.url_name == 'analisis_nlp' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ⌁
+                </span>
+
+                <span>
+                    Análisis NLP
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 TRIAGE
+            ================================== -->
+
+            <a
+                href="{% url 'lista_triage' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'lista_triage' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ✚
+                </span>
+
+                <span>
+                    Triage
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 HISTORIAL
+            ================================== -->
+
+            
+<a
+    href="{% url 'historial_triage' %}"
+    class="menu-item {% if request.resolver_match.url_name == 'historial_triage' %}activo{% endif %}"
+>
+
+    <span class="menu-icono">
+        ◷
+    </span>
+
+    <span>
+        Historial
+    </span>
+
+</a>
+
+
+            <!-- ==================================
+                 REPORTES
+            ================================== -->
+
+            <a
+    href="{% url 'reportes_inicio' %}"
+    class="menu-item {% if request.resolver_match.url_name == 'reportes_inicio' %}activo{% endif %}"
+>
+
+    <span class="menu-icono">
+        ▥
+    </span>
+
+    <span>
+        Reportes
+    </span>
+
+</a>
+
+
+            <!-- ==================================
+                 USUARIOS
+            ================================== -->
+
+            <a
+                href="{% url 'lista_usuarios' %}"
+                class="menu-item {% if request.resolver_match.url_name == 'lista_usuarios' %}activo{% endif %}"
+            >
+
+                <span class="menu-icono">
+                    ♟
+                </span>
+
+                <span>
+                    Usuarios
+                </span>
+
+            </a>
+
+
+            <!-- ==================================
+                 CONFIGURACIÓN
+            ================================== -->
+
+          <a
+    href="{% url 'configuracion_inicio' %}"
+    class="menu-item"
+>
+
+    <span class="menu-icono">
+        ⚙
+    </span>
+
+    <span>
+        Configuración
+    </span>
+
+</a>
+
+        </nav>
+
+
+        <!-- ======================================
+             PIE DEL SIDEBAR
+        ====================================== -->
+
+        <div class="sidebar-footer">
+
+            <div class="sistema-info">
+
+                <div class="sistema-logo">
+                    TV
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        TriageVoz
+                    </strong>
+
+                    <span>
+                        Tecnología que escucha...
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CERRAR SESIÓN -->
+
+            <a
+                href="{% url 'cerrar_sesion' %}"
+                class="cerrar-sesion"
+            >
+
+                <span>
+                    ↪
+                </span>
+
+                <span>
+                    Cerrar sesión
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
+    <main class="contenido-principal">
+
+        {% block contenido %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     JAVASCRIPT DEL MENÚ
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("sidebar");
+
+    const overlay = document.getElementById("sidebarOverlay");
+
+    const openBtn = document.getElementById("mobileMenuBtn");
+
+    const closeBtn = document.getElementById("mobileCloseBtn");
+
+
+    /* ======================================
+       ABRIR MENÚ
+    ====================================== */
+
+    function abrirMenu() {
+
+        if (sidebar) {
+
+            sidebar.classList.add(
+                "sidebar-abierta"
+            );
+
+        }
+
+
+        if (overlay) {
+
+            overlay.classList.add(
+                "overlay-visible"
+            );
+
+        }
+
+
+        document.body.classList.add(
+            "menu-abierto"
+        );
+
+    }
+
+
+    /* ======================================
+       CERRAR MENÚ
+    ====================================== */
+
+    function cerrarMenu() {
+
+        if (sidebar) {
+
+            sidebar.classList.remove(
+                "sidebar-abierta"
+            );
+
+        }
+
+
+        if (overlay) {
+
+            overlay.classList.remove(
+                "overlay-visible"
+            );
+
+        }
+
+
+        document.body.classList.remove(
+            "menu-abierto"
+        );
+
+    }
+
+
+    /* ======================================
+       BOTÓN ABRIR
+    ====================================== */
+
+    if (openBtn) {
+
+        openBtn.addEventListener(
+            "click",
+            abrirMenu
+        );
+
+    }
+
+
+    /* ======================================
+       BOTÓN CERRAR
+    ====================================== */
+
+    if (closeBtn) {
+
+        closeBtn.addEventListener(
+            "click",
+            cerrarMenu
+        );
+
+    }
+
+
+    /* ======================================
+       CLIC EN EL FONDO
+    ====================================== */
+
+    if (overlay) {
+
+        overlay.addEventListener(
+            "click",
+            cerrarMenu
+        );
+
+    }
+
+
+    /* ======================================
+       CERRAR MENÚ AL SELECCIONAR
+       UNA OPCIÓN EN MÓVIL
+    ====================================== */
+
+    document
+        .querySelectorAll(".menu-item")
+        .forEach(function (enlace) {
+
+            enlace.addEventListener(
+                "click",
+                function () {
+
+                    if (window.innerWidth <= 767) {
+
+                        cerrarMenu();
+
+                    }
+
+                }
+            );
+
+        });
+
+});
+
+</script>
+
+
+</body>
+
+</html>

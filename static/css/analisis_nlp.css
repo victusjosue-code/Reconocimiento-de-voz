@@ -1,0 +1,1081 @@
+/* ==========================================================
+   TRIAGEVOZ - ANÁLISIS NLP
+========================================================== */
+
+.nlp-page {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px;
+    box-sizing: border-box;
+    animation: nlpEntrada 0.45s ease;
+}
+
+@keyframes nlpEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.nlp-hero {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    min-height: 190px;
+
+    padding: 35px 42px;
+
+    margin-bottom: 25px;
+
+    border-radius: 26px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #151b48 0%,
+            #282060 48%,
+            #63348f 100%
+        );
+
+    color: #ffffff;
+
+    box-shadow:
+        0 20px 45px rgba(49, 46, 129, 0.25);
+}
+
+.nlp-hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    right: -90px;
+    top: -150px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+}
+
+.nlp-hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    right: 180px;
+    bottom: -120px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+}
+
+
+/* ==========================================================
+   ICONO DEL HERO
+========================================================== */
+
+.nlp-hero-icono {
+    position: relative;
+    z-index: 2;
+
+    width: 78px;
+    height: 78px;
+
+    min-width: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background:
+        rgba(255, 255, 255, 0.13);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.22);
+
+    font-size: 39px;
+
+    box-shadow:
+        inset 0 0 25px rgba(255, 255, 255, 0.04);
+
+    animation:
+        cerebroFlota 3s ease-in-out infinite;
+}
+
+@keyframes cerebroFlota {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+}
+
+
+/* ==========================================================
+   TEXTO HERO
+========================================================== */
+
+.nlp-hero-texto {
+    position: relative;
+    z-index: 2;
+}
+
+.nlp-etiqueta {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    color: #ddd6fe;
+}
+
+.nlp-hero h1 {
+    margin: 0;
+
+    font-size: 46px;
+
+    line-height: 1.1;
+
+    font-weight: 900;
+
+    color: #ffffff;
+}
+
+.nlp-hero p {
+    margin: 10px 0 0;
+
+    max-width: 700px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.86);
+}
+
+
+/* ==========================================================
+   INFORMACIÓN DEL PACIENTE
+========================================================== */
+
+.nlp-paciente {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.nlp-paciente-item {
+    min-height: 82px;
+
+    padding: 18px 20px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(15, 23, 42, 0.055);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.nlp-paciente-item:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 32px rgba(79, 70, 229, 0.11);
+}
+
+.nlp-paciente-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.1px;
+}
+
+.nlp-paciente-item strong {
+    color: #111827;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    word-break: break-word;
+}
+
+
+/* ==========================================================
+   GRID PRINCIPAL
+========================================================== */
+
+.nlp-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 22px;
+
+    align-items: start;
+}
+
+
+/* ==========================================================
+   TARJETAS
+========================================================== */
+
+.nlp-card {
+    min-width: 0;
+
+    background: #ffffff;
+
+    border:
+        1px solid #e5e7eb;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.055);
+
+    transition:
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.nlp-card:hover {
+    box-shadow:
+        0 18px 40px rgba(79, 70, 229, 0.10);
+}
+
+
+/* ==========================================================
+   CABECERA DE TARJETA
+========================================================== */
+
+.nlp-card-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 22px 24px;
+
+    border-bottom:
+        1px solid #eef2f7;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff 0%,
+            #fafbff 100%
+        );
+}
+
+.nlp-card-icono {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        #eef2ff;
+
+    font-size: 23px;
+}
+
+.nlp-icono-resultado {
+    background:
+        #f5f3ff;
+}
+
+.nlp-card-header h2 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 18px;
+
+    font-weight: 850;
+}
+
+.nlp-card-header span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   TRANSCRIPCIÓN
+========================================================== */
+
+.nlp-transcripcion {
+    min-height: 350px;
+
+    max-height: 560px;
+
+    overflow-y: auto;
+
+    padding: 26px;
+
+    box-sizing: border-box;
+
+    color: #334155;
+
+    font-size: 15px;
+
+    line-height: 1.85;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    word-break: normal;
+
+    background:
+        #ffffff;
+}
+
+
+/* Scroll */
+
+.nlp-transcripcion::-webkit-scrollbar {
+    width: 7px;
+}
+
+.nlp-transcripcion::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.nlp-transcripcion::-webkit-scrollbar-thumb {
+    background: #c7d2fe;
+
+    border-radius: 20px;
+}
+
+.nlp-transcripcion::-webkit-scrollbar-thumb:hover {
+    background: #818cf8;
+}
+
+
+/* ==========================================================
+   ESTADO VACÍO
+========================================================== */
+
+.nlp-vacio {
+    min-height: 280px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+.nlp-vacio span {
+    font-size: 38px;
+
+    margin-bottom: 12px;
+}
+
+.nlp-vacio p {
+    max-width: 400px;
+
+    margin: 0;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   RESULTADOS
+========================================================== */
+
+.nlp-seccion-resultado {
+    padding: 22px 24px;
+
+    border-bottom:
+        1px solid #eef2f7;
+}
+
+.nlp-seccion-resultado:last-child {
+    border-bottom: none;
+}
+
+
+/* ==========================================================
+   TÍTULOS DE RESULTADOS
+========================================================== */
+
+.nlp-titulo-resultado {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 17px;
+}
+
+.resultado-icono {
+    width: 39px;
+    height: 39px;
+
+    min-width: 39px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    font-size: 18px;
+}
+
+.nlp-titulo-resultado strong {
+    display: block;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    font-weight: 850;
+}
+
+.nlp-titulo-resultado span:not(.resultado-icono) {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================================
+   PALABRAS CLAVE
+========================================================== */
+
+.palabras-clave {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.palabra-clave {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 10px;
+
+    border-radius: 10px;
+
+    background:
+        #f5f3ff;
+
+    border:
+        1px solid #ddd6fe;
+
+    color: #5b21b6;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    transition:
+        transform 0.18s ease;
+}
+
+.palabra-clave:hover {
+    transform: translateY(-2px);
+}
+
+.palabra-clave small {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 21px;
+
+    height: 21px;
+
+    padding: 0 5px;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #6d28d9;
+
+    font-size: 10px;
+
+    font-weight: 900;
+}
+
+
+/* ==========================================================
+   SENTIMIENTO
+========================================================== */
+
+.sentimiento {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+}
+
+.sentimiento-icono {
+    width: 50px;
+    height: 50px;
+
+    min-width: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+
+    font-size: 25px;
+}
+
+.sentimiento-positivo {
+    background: #dcfce7;
+}
+
+.sentimiento-negativo {
+    background: #fee2e2;
+}
+
+.sentimiento-neutral {
+    background: #fef3c7;
+}
+
+.sentimiento strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #111827;
+
+    font-size: 15px;
+}
+
+.sentimiento span {
+    display: block;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   TÉRMINOS MÉDICOS
+========================================================== */
+
+.terminos-medicos {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.termino-medico {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 8px 11px;
+
+    border-radius: 9px;
+
+    background:
+        #eff6ff;
+
+    border:
+        1px solid #bfdbfe;
+
+    color: #1d4ed8;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+
+/* ==========================================================
+   SIN RESULTADOS
+========================================================== */
+
+.sin-resultados {
+    display: block;
+
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    border: 1px dashed #cbd5e1;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================================
+   RESUMEN
+========================================================== */
+
+.nlp-resumen {
+    padding: 17px 18px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8fafc,
+            #f5f3ff
+        );
+
+    border:
+        1px solid #e2e8f0;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    line-height: 1.75;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================
+   SIN ANÁLISIS
+========================================================== */
+
+.nlp-sin-analisis {
+    padding: 55px 25px;
+
+    text-align: center;
+}
+
+.sin-analisis-icono {
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 22px;
+
+    background:
+        #f5f3ff;
+
+    font-size: 35px;
+
+    animation:
+        cerebroFlota 3s ease-in-out infinite;
+}
+
+.nlp-sin-analisis h3 {
+    margin: 0 0 8px;
+
+    color: #111827;
+
+    font-size: 19px;
+}
+
+.nlp-sin-analisis p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   BOTONES
+========================================================== */
+
+.nlp-acciones {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 24px;
+
+    flex-wrap: wrap;
+}
+
+.nlp-btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 0 19px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    font-size: 12px;
+
+    font-weight: 850;
+
+    text-decoration: none !important;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.nlp-btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* VOLVER */
+
+.nlp-btn-volver {
+    color: #475569 !important;
+
+    background:
+        #ffffff;
+
+    border:
+        1px solid #e2e8f0;
+
+    box-shadow:
+        0 5px 15px rgba(15, 23, 42, 0.05);
+}
+
+.nlp-btn-volver:hover {
+    color: #4338ca !important;
+
+    border-color:
+        #c7d2fe;
+}
+
+
+/* ANALIZAR */
+
+.nlp-btn-analizar {
+    color: #ffffff !important;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #4f46e5
+        );
+
+    box-shadow:
+        0 10px 24px rgba(79, 70, 229, 0.27);
+}
+
+.nlp-btn-analizar:hover {
+    color: #ffffff !important;
+
+    box-shadow:
+        0 14px 30px rgba(79, 70, 229, 0.38);
+}
+
+
+/* ==========================================================
+   AVISO
+========================================================== */
+
+.nlp-aviso {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    padding: 15px 18px;
+
+    border-radius: 14px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+}
+
+.nlp-aviso > span {
+    font-size: 18px;
+}
+
+.nlp-aviso p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width: 1050px) {
+
+    .nlp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nlp-transcripcion {
+        min-height: 250px;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .nlp-page {
+        padding: 22px 18px;
+    }
+
+    .nlp-hero {
+        padding: 28px;
+
+        min-height: auto;
+    }
+
+    .nlp-hero h1 {
+        font-size: 36px;
+    }
+
+    .nlp-paciente {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .nlp-page {
+        padding: 16px 12px;
+    }
+
+    .nlp-hero {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 24px;
+
+        border-radius: 20px;
+    }
+
+    .nlp-hero-icono {
+        width: 65px;
+        height: 65px;
+
+        min-width: 65px;
+
+        font-size: 32px;
+    }
+
+    .nlp-hero h1 {
+        font-size: 30px;
+    }
+
+    .nlp-hero p {
+        font-size: 13px;
+    }
+
+    .nlp-card-header {
+        padding: 18px;
+    }
+
+    .nlp-transcripcion {
+        padding: 20px;
+
+        font-size: 14px;
+    }
+
+    .nlp-seccion-resultado {
+        padding: 18px;
+    }
+
+    .nlp-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nlp-btn {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================================
+   IMPRESIÓN
+========================================================== */
+
+@media print {
+
+    .sidebar,
+    .mobile-header,
+    .nlp-acciones {
+        display: none !important;
+    }
+
+    .contenido-principal {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .nlp-page {
+        max-width: none;
+        padding: 0;
+    }
+
+    .nlp-hero {
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .nlp-card {
+        box-shadow: none;
+
+        break-inside: avoid;
+    }
+
+}

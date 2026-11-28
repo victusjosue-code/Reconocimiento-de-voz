@@ -1,0 +1,123 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Historial de grabaciones | TriageVoz{% endblock %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{% static 'css/audio.css' %}">
+{% endblock %}
+
+{% block contenido %}
+
+<div class="audio-page">
+
+    <div class="audio-encabezado">
+        <div>
+            <span class="audio-etiqueta">ARCHIVO DIGITAL</span>
+            <h1>Historial de grabaciones</h1>
+            <p>Consulta y reproduce las grabaciones de tus pacientes.</p>
+        </div>
+
+        <a href="{% url 'grabar_audio' %}" class="btn-guardar">
+            + Nueva grabación
+        </a>
+    </div>
+
+    <div class="audio-resumen">
+        <div class="audio-resumen-card">
+            <div class="resumen-icono azul">♫</div>
+            <div>
+                <span>Total de grabaciones</span>
+                <strong>{{ grabaciones|length }}</strong>
+            </div>
+        </div>
+
+        <div class="audio-resumen-card">
+            <div class="resumen-icono verde">♙</div>
+            <div>
+                <span>Pacientes registrados</span>
+                <strong>{{ grabaciones.values|length }}</strong>
+            </div>
+        </div>
+
+        <div class="audio-resumen-card">
+            <div class="resumen-icono violeta">◷</div>
+            <div>
+                <span>Archivo de audio</span>
+                <strong>Disponible</strong>
+            </div>
+        </div>
+    </div>
+
+    <section class="audio-historial">
+
+        <div class="historial-encabezado">
+            <div>
+                <span class="audio-subtitulo">REGISTRO COMPLETO</span>
+                <h2>Todas las grabaciones</h2>
+            </div>
+
+            <a href="{% url 'grabar_audio' %}">← Volver a grabar</a>
+        </div>
+
+        {% if grabaciones %}
+
+        <div class="audio-tabla-contenedor">
+            <table class="audio-tabla">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Paciente</th>
+                        <th>Duración</th>
+                        <th>Fecha</th>
+                        <th>Reproducción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for audio in grabaciones %}
+                    <tr>
+                        <td>
+                            <strong>{{ audio.nombre }}</strong>
+                        </td>
+
+                        <td>{{ audio.paciente.nombre_completo }}</td>
+
+                        <td>{{ audio.duracion }} segundos</td>
+
+                        <td>
+                            {{ audio.fecha_grabacion|date:"d/m/Y H:i" }}
+                        </td>
+
+                        <td>
+                            <audio controls preload="none">
+                                <source src="{{ audio.archivo.url }}">
+                                Tu navegador no admite la reproducción de audio.
+                            </audio>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="audio-vacio">
+            <div>♫</div>
+            <strong>No hay grabaciones todavía</strong>
+            <p>Cuando realices una grabación, aparecerá en este apartado.</p>
+
+            <a href="{% url 'grabar_audio' %}" class="btn-guardar">
+                Realizar primera grabación
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
